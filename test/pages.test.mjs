@@ -1,0 +1,50 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+await import('../build-pages.mjs');
+
+test('GitHub Pages version works in a subfolder and collects nothing', async () => {
+  const root = '/UM-AUDIO.COM/', types = { html: 'text/html', css: 'text/css', js: 'text/javascript', png: 'image/png', jpg: 'image/jpeg' };
+  const missing = [], posts = [];
+  const server = createServer((req, res) => {
+    if (req.method !== 'GET') posts.push(req.url);
+    try {
+      if (!req.url.startsWith(root)) throw new Error('outside the subfolder');
+      const name = req.url.slice(root.length) || 'index.html';
+      const body = readFileSync(new URL('../dist/' + name, import.meta.url));
+      res.writeHead(200, { 'content-type': types[name.split('.').pop()] }).end(body);
+    } catch { missing.push(req.url); res.writeHead(404).end(); }
+  });
+  await new Promise(r => server.listen(0, r));
+  const { chromium } = createRequire(import.meta.url)('playwright');
+  const browser = await chromium.launch();
+  try {
+    for (const [locale, width, closed, download, privacy] of [
+      ['en-US', 1280, /isn’t open yet, so we aren’t collecting/, 'This download isn’t open yet.', /doesn’t collect or store[^]*GitHub Pages/],
+      ['id-ID', 360, /belum dibuka, jadi kami belum/, 'Unduhan ini belum dibuka.', /tidak mengumpulkan[^]*GitHub Pages/],
+    ]) {
+      const page = await browser.newPage({ locale, viewport: { width, height: 860 } });
+      const errors = []; page.on('pageerror', e => errors.push(e.message));
+      await page.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+      await page.goto(`http://localhost:${server.address().port}${root}`);
+      await page.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }));
+      await page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      assert.equal(await page.locator('form, input[type=email]').count(), 0);
+      assert.match(await page.textContent('#join'), closed);
+      await page.locator('.download').first().click();
+      assert.equal(await page.textContent('#msg'), download);
+      if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/${locale}.png` });
+      await page.click('footer a');
+      assert.match(await page.textContent('main'), privacy);
+      assert.doesNotMatch(await page.textContent('main'), /CONTACT_EMAIL|address not set/);
+      await page.click('footer a');
+      assert.ok(page.url().includes(root));
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+    assert.deepEqual([missing.filter(u => u !== '/favicon.ico'), posts], [[], []]);
+  } finally { await browser.close(); server.close(); server.closeAllConnections(); }
+});
