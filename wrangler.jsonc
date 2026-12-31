@@ -1,0 +1,7 @@
+{
+	// The name must match the Worker's name in the Cloudflare dashboard
+	"name": "um-audio",
+	"compatibility_date": "2026-12-22",
+	"build": { "command": "node build-pages.mjs Cloudflare" },
+	"assets": { "directory": "./dist" }
+}

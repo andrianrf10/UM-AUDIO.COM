@@ -3,7 +3,19 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-await import('../build-pages.mjs');
+import { execFileSync } from 'node:child_process';
+const build = host => execFileSync(process.execPath, [new URL('../build-pages.mjs', import.meta.url).pathname, host]);
+const dist = name => readFileSync(new URL('../dist/' + name, import.meta.url), 'utf8');
+build('Cloudflare');
+const cloudflare = dist('privacy.html');
+build('GitHub');
+
+test('Cloudflare version names Cloudflare as host, in both languages', () => {
+  const [text] = cloudflare.match(/This site has no advertising[^<]*/);
+  assert.match(text, /hosted on Cloudflare/);
+  assert.doesNotMatch(cloudflare, /GitHub/);
+  assert.ok(dist('lang.js').includes(`'${text}':`));
+});
 
 test('GitHub Pages version works in a subfolder and collects nothing', async () => {
   const root = '/UM-AUDIO.COM/', types = { html: 'text/html', css: 'text/css', js: 'text/javascript', png: 'image/png', jpg: 'image/jpeg' };

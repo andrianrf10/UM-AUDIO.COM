@@ -1,6 +1,13 @@
-// Builds the GitHub Pages version into dist/. Pages can't run server.mjs, so the sign-up form is left out
-// and the privacy page says what is true there.
+// Builds the pages-only version into dist/, for GitHub Pages or Cloudflare. Neither runs server.mjs, so the
+// sign-up form is left out and the privacy page says what is true there.
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+
+const hosts = {
+  GitHub: 'It is hosted on GitHub Pages, so GitHub receives your IP address when a page opens.',
+  Cloudflare: 'It is hosted on Cloudflare, so Cloudflare receives your IP address when a page opens.',
+};
+const host = hosts[process.argv[2] ?? 'GitHub'];
+if (!host) throw new Error('Use one of: ' + Object.keys(hosts).join(', '));
 
 const dir = new URL('dist/', import.meta.url);
 rmSync(dir, { recursive: true, force: true });
@@ -22,6 +29,6 @@ edit('index.html', [
 ]);
 edit('privacy.html', [
   [/<p>If you join the launch list,[^<]*<\/p>/, '<p>The launch list isn’t open yet, so this site doesn’t collect or store your email address.</p>'],
-  [/<p>This site has no advertising[^<]*<\/p>/, '<p>This site has no advertising or analytics trackers. It is hosted on GitHub Pages, so GitHub receives your IP address when a page opens.</p>'],
+  [/<p>This site has no advertising[^<]*<\/p>/, `<p>This site has no advertising or analytics trackers. ${host}</p>`],
   [/<p>To see or delete what we hold,.*?<\/p>/, ''],
 ]);
