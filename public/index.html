@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>UM Audio</title>
+<meta name="claude:search" content="Website for UM Audio, which makes audio software. Visitors see four tools (UMIX Rack, UMIX LIVE, UM RTA and MVOX) with screenshots, pick a job to see which tool fits, read recording guides and join the launch list. In English and Indonesian. Near-black panels with blue controls and coloured channel labels.">
+<meta name="description" content="Software for live sound, system measurement and VST plugins: UMIX Rack, UMIX LIVE, UM RTA and MVOX.">
+<meta property="og:title" content="UM Audio"><meta property="og:description" content="Software for live sound, system measurement and VST plugins.">
+<link rel="icon" href="favicon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="#main"><img src="logo.png" width="48" height="48" alt="">UM Audio</a><nav aria-label="Main"><a href="#products">Products</a></nav><button id="lang" type="button" lang="id" aria-label="Bahasa Indonesia (ID)">ID</button><a class="pill" href="#join">Launch list</a></header>
+<main id="main">
+<section class="band hero">
+<h1>We make software for live sound, system measurement and VST plugins.</h1></section>
+
+<section class="band dark" id="products" aria-label="Products">
+<article class="product"><img src="umix-rack.png" width="1440" height="900" alt="UMIX Rack showing eight channel strips with plugin slots, meters and faders, and a list of song snapshots"><div><h3>UMIX Rack</h3><p>Run VST3 plugins on console channels from a laptop.</p>
+<ul><li>Up to 64 racks with eight plugins each</li><li>One snapshot per song, recalled by tap, key, MIDI or OSC</li><li>Built-in preamp, EQ, compressor, gate, limiter, echo and room</li></ul>
+<a class="btn go download" href="#join" data-product="UMIX Rack">Download now</a></div></article>
+<article class="product"><img src="umix-live.png" width="1960" height="1000" loading="lazy" alt="UMIX LIVE mixing console with a fader and meter on every channel, coloured group, monitor, matrix and main buses, and a list of snapshots"><div><h3>UMIX LIVE</h3><p>Digital mixing console.</p>
+<ul><li>Up to 64 racks with eight plugins each</li><li>A fader on every rack</li><li>16 buses: main, group, aux, monitor and matrix</li></ul>
+<a class="btn go download" href="#join" data-product="UMIX LIVE">Download now</a></div></article>
+<article class="product"><img src="um-rta.png" width="1360" height="860" loading="lazy" alt="UM RTA in Indonesian, showing impulse response, phase and magnitude curves beside a sound level reading"><div><h3>UM RTA</h3><p>Measure a sound system with one measurement microphone, then line up the speakers and tune the EQ.</p>
+<ul><li>Spectrum, transfer function, sound level and reverb time</li><li>Delay alignment, crossover, Auto EQ and subwoofer planning</li><li>Works offline without an account, in Indonesian or English</li></ul>
+<a class="btn go download" href="#join" data-product="UM RTA">Download now</a></div></article>
+<article class="product"><img src="mvox.png" width="1440" height="900" loading="lazy" alt="MVOX voice channel strip with knobs, switches and a needle meter"><div><h3>MVOX</h3><p>Record and mix with an all-tube vocal processor.</p>
+<ul><li>Compressor, preamp, tone and de-esser in any order</li><li>Loudness matching for a fair before and after</li><li>Eight starting presets, with every control explained in plain words</li></ul>
+<a class="btn go download" href="#join" data-product="MVOX">Download now</a></div></article>
+<p class="note">Screens show example data. VST is a trademark of Steinberg Media Technologies GmbH.</p></section>
+
+<section class="band white" id="setup"><h2>What are you working on?</h2>
+<fieldset class="pick" id="pick"><legend class="skip">Choose what you are working on</legend></fieldset>
+<div aria-live="polite"><div class="chain" id="chain"></div><p id="why"></p></div></section>
+
+<section class="band"><h2>How we build them</h2><div class="three">
+<div><h3>Plan for things going wrong</h3><p>UMIX Rack checks each plugin in a separate process before you use it, and copies unsaved changes every 20 seconds.</p></div>
+<div><h3>Show what’s uncertain</h3><p>UM RTA leaves out parts of the curve below your coherence limit. If the delay is unclear, it asks you to try again.</p></div>
+<div><h3>Compare fairly</h3><p>MVOX plays the before and after equally loud, so a louder setting can’t win just by being louder.</p></div></div></section>
+
+<section class="band blush" id="guides"><div class="guides"><div><h2>Useful with any gear</h2></div><div>
+<details open><summary>How loud should I record?</summary><p>Play the loudest part of the song and turn the gain up until the meter peaks around −12 dBFS. That leaves room for the take where you get excited. At 24 bits, a quiet recording can be turned up later. A clipped one can’t be repaired cleanly.</p></details>
+<details><summary>Why do I hear myself late?</summary><p>Your computer collects sound in small blocks, called the buffer. At 48 kHz, a 128-sample buffer adds about 2.7 ms each way, and 1,024 samples adds about 21 ms. Use a small buffer while recording and a large one while mixing. If you hear crackles, go up one size.</p></details>
+<details><summary>Can I record electric guitar without an amp?</summary><p>Yes. Plug into an input marked instrument or Hi-Z, not a line input, which can make the guitar sound dull. Record the clean signal and add an amp simulation afterwards, so you can change your mind about the tone.</p></details>
+<details><summary>When do I need phantom power?</summary><p>Most condenser microphones need +48 V. Dynamic microphones don’t. Turn your speakers down before switching it, and check the manual before using it with an older ribbon microphone.</p></details>
+</div></div></section>
+
+<section class="band white" id="join"><h2>Hear when it’s ready</h2><p>One email at launch. Tell us what you’d use first and it helps us decide what to finish first.</p>
+<form id="form"><label for="email">Email<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label for="interest">I’d use first<select id="interest" name="interest"></select></label>
+<label class="trap" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="go">Join the list</button><p id="msg" role="status"></p></form></section></main>
+<footer><span>© 2026 UM Audio</span><a href="privacy.html">Privacy</a><a href="#main">Back to top</a></footer>
+<script src="lang.js"></script><script src="app.js"></script></body></html>
