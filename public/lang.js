@@ -54,11 +54,13 @@ const id = {
 
   'Hear when it’s ready': 'Dapatkan kabar saat siap',
   'One email at launch. Tell us what you’d use first and it helps us decide what to finish first.': 'Satu email saat rilis. Beri tahu kami mana yang ingin Anda pakai lebih dulu, supaya kami tahu mana yang perlu diselesaikan duluan.',
+  'The launch list isn’t open yet, so we aren’t collecting email addresses. Please check back here.': 'Daftar rilis belum dibuka, jadi kami belum mengumpulkan alamat email. Silakan cek lagi di sini nanti.',
   'I’d use first': 'Yang ingin saya pakai dulu', 'Leave empty': 'Biarkan kosong', 'Join the list': 'Ikut daftar',
   'Privacy': 'Privasi', 'Back to top': 'Kembali ke atas', 'Home': 'Beranda',
 
   'This is a design preview, so your email was not saved.': 'Ini pratinjau desain, jadi email Anda tidak disimpan.',
   'This download isn’t open yet. Leave your email and we’ll tell you when it’s ready.': 'Unduhan ini belum dibuka. Tinggalkan email Anda dan kami kabari saat sudah siap.',
+  'This download isn’t open yet.': 'Unduhan ini belum dibuka.',
   'Saving…': 'Menyimpan…', 'You’re on the list. We’ll email you at launch.': 'Anda sudah terdaftar. Kami akan mengirim email saat rilis.',
   'We couldn’t reach the server. Your email was not saved, so please try again.': 'Server tidak bisa dihubungi. Email Anda belum disimpan, jadi silakan coba lagi.',
   'Too many tries. Please wait a minute.': 'Terlalu banyak percobaan. Tunggu satu menit.', 'That request is too large.': 'Data yang dikirim terlalu besar.',
@@ -68,6 +70,8 @@ const id = {
   'UM Audio privacy': 'Privasi UM Audio',
   'If you join the launch list, we store your email address, the product you picked and the time you signed up. We use them to email you at launch and to decide what to finish first.': 'Kalau Anda ikut daftar rilis, kami menyimpan alamat email, produk yang Anda pilih, dan waktu Anda mendaftar. Data itu kami pakai untuk mengirim email saat rilis dan menentukan mana yang diselesaikan lebih dulu.',
   'This site has no advertising or analytics trackers. Your IP address is held in memory for up to a minute to limit abuse of the sign-up form.': 'Situs ini tidak memakai pelacak iklan atau analitik. Alamat IP Anda disimpan di memori paling lama satu menit untuk mencegah penyalahgunaan formulir pendaftaran.',
+  'The launch list isn’t open yet, so this site doesn’t collect or store your email address.': 'Daftar rilis belum dibuka, jadi situs ini tidak mengumpulkan atau menyimpan alamat email Anda.',
+  'This site has no advertising or analytics trackers. It is hosted on GitHub Pages, so GitHub receives your IP address when a page opens.': 'Situs ini tidak memakai pelacak iklan atau analitik. Situs ini ditayangkan lewat GitHub Pages, jadi GitHub menerima alamat IP Anda saat halaman dibuka.',
   'Your language choice is saved in your browser only.': 'Pilihan bahasa Anda hanya disimpan di browser Anda.',
   'Fonts load from Google Fonts, so Google receives your IP address when a page opens.': 'Huruf dimuat dari Google Fonts, jadi Google menerima alamat IP Anda saat halaman dibuka.',
   'To see or delete what we hold, contact us:': 'Untuk melihat atau menghapus data Anda, hubungi kami:',

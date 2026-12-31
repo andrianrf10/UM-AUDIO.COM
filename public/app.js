@@ -2,7 +2,9 @@
 const $ = id => document.getElementById(id);
 const say = (el, text) => { el.textContent = text; translate(el); };
 
-$('interest').innerHTML = ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX'].map(n => `<option>${n}</option>`).join('');
+// The GitHub Pages version has no sign-up form (see build-pages.mjs)
+const form = $('form');
+if (form) $('interest').innerHTML = ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX'].map(n => `<option>${n}</option>`).join('');
 
 // Put each product's download address between the quotes. While it is empty, the button leads to the launch list.
 const downloads = { 'UMIX Rack': '', 'UMIX LIVE': '', 'UM RTA': '', 'MVOX': '' };
@@ -10,8 +12,8 @@ for (const a of document.querySelectorAll('.download')) {
   const url = downloads[a.dataset.product];
   if (url) a.href = url;
   else a.onclick = () => {
-    $('interest').value = a.dataset.product;
-    say($('msg'), 'This download isn’t open yet. Leave your email and we’ll tell you when it’s ready.');
+    if (form) $('interest').value = a.dataset.product;
+    say($('msg'), !form ? 'This download isn’t open yet.' : 'This download isn’t open yet. Leave your email and we’ll tell you when it’s ready.');
   };
 }
 
@@ -39,7 +41,7 @@ function showSetup(i) {
 $('pick').onchange = e => showSetup(+e.target.value);
 showSetup(0);
 
-$('form').onsubmit = async e => {
+if (form) form.onsubmit = async e => {
   e.preventDefault();
   const button = e.target.querySelector('button'), msg = $('msg');
   if (window.claude) { say(msg, 'This is a design preview, so your email was not saved.'); return; }

@@ -5,7 +5,10 @@ Test: `npm test` (the browser test needs Playwright available)
 
 Text: the pages are in English, `public/lang.js` holds the Indonesian. Change both together; the test lists any text without a translation.
 
-## Put it live
+## GitHub Pages
+Every push to `main` publishes the site through `.github/workflows/pages.yml` (Settings > Pages > Source must be "GitHub Actions"). `build-pages.mjs` makes that version in `dist/`: Pages can't store sign-ups, so it leaves out the form and adjusts the privacy page.
+
+## Put it live with sign-ups
 1. Choose a host that runs Docker and has a persistent disk. Mount the disk at `/data`.
 2. Set `CONTACT_EMAIL` and `ADMIN_TOKEN` (24+ random characters). The server won't start in production without them.
 3. Set `TRUST_PROXY=1` only if the host's proxy adds the visitor's address to `X-Forwarded-For`.

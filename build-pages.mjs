@@ -1,0 +1,27 @@
+// Builds the GitHub Pages version into dist/. Pages can't run server.mjs, so the sign-up form is left out
+// and the privacy page says what is true there.
+import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+
+const dir = new URL('dist/', import.meta.url);
+rmSync(dir, { recursive: true, force: true });
+cpSync(new URL('public/', import.meta.url), dir, { recursive: true });
+
+function edit(name, changes) {
+  const path = new URL(name, dir);
+  let html = readFileSync(path, 'utf8');
+  for (const [from, to] of changes) {
+    if (html.split(from).length !== 2) throw new Error(`${name}: expected exactly one match for ${from}`);
+    html = html.replace(from, () => to);
+  }
+  writeFileSync(path, html);
+}
+
+edit('index.html', [
+  [/<p>One email at launch\.[^<]*<\/p>/, '<p>The launch list isn’t open yet, so we aren’t collecting email addresses. Please check back here.</p>'],
+  [/<form id="form">[^]*?<\/form>/, '<p id="msg" role="status"></p>'],
+]);
+edit('privacy.html', [
+  [/<p>If you join the launch list,[^<]*<\/p>/, '<p>The launch list isn’t open yet, so this site doesn’t collect or store your email address.</p>'],
+  [/<p>This site has no advertising[^<]*<\/p>/, '<p>This site has no advertising or analytics trackers. It is hosted on GitHub Pages, so GitHub receives your IP address when a page opens.</p>'],
+  [/<p>To see or delete what we hold,.*?<\/p>/, ''],
+]);
