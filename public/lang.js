@@ -72,6 +72,7 @@ const id = {
   'This site has no advertising or analytics trackers. Your IP address is held in memory for up to a minute to limit abuse of the sign-up form.': 'Situs ini tidak memakai pelacak iklan atau analitik. Alamat IP Anda disimpan di memori paling lama satu menit untuk mencegah penyalahgunaan formulir pendaftaran.',
   'The launch list isn’t open yet, so this site doesn’t collect or store your email address.': 'Daftar rilis belum dibuka, jadi situs ini tidak mengumpulkan atau menyimpan alamat email Anda.',
   'This site has no advertising or analytics trackers. It is hosted on GitHub Pages, so GitHub receives your IP address when a page opens.': 'Situs ini tidak memakai pelacak iklan atau analitik. Situs ini ditayangkan lewat GitHub Pages, jadi GitHub menerima alamat IP Anda saat halaman dibuka.',
+  'This site has no advertising or analytics trackers. It is hosted on Cloudflare, so Cloudflare receives your IP address when a page opens.': 'Situs ini tidak memakai pelacak iklan atau analitik. Situs ini ditayangkan lewat Cloudflare, jadi Cloudflare menerima alamat IP Anda saat halaman dibuka.',
   'Your language choice is saved in your browser only.': 'Pilihan bahasa Anda hanya disimpan di browser Anda.',
   'Fonts load from Google Fonts, so Google receives your IP address when a page opens.': 'Huruf dimuat dari Google Fonts, jadi Google menerima alamat IP Anda saat halaman dibuka.',
   'To see or delete what we hold, contact us:': 'Untuk melihat atau menghapus data Anda, hubungi kami:',

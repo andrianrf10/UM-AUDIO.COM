@@ -8,6 +8,9 @@ Text: the pages are in English, `public/lang.js` holds the Indonesian. Change bo
 ## GitHub Pages
 Every push to `main` publishes the site through `.github/workflows/pages.yml` (Settings > Pages > Source must be "GitHub Actions"). `build-pages.mjs` makes that version in `dist/`: Pages can't store sign-ups, so it leaves out the form and adjusts the privacy page.
 
+## Cloudflare
+Workers Builds, connected to this repository, publishes every push to `main`. `wrangler.jsonc` holds the settings: it builds the same pages-only version and uploads `dist/`. Leave the build command in the dashboard empty and keep the deploy command `npx wrangler deploy`.
+
 ## Put it live with sign-ups
 1. Choose a host that runs Docker and has a persistent disk. Mount the disk at `/data`.
 2. Set `CONTACT_EMAIL` and `ADMIN_TOKEN` (24+ random characters). The server won't start in production without them.

@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const say = (el, text) => { el.textContent = text; translate(el); };
 
-// The GitHub Pages version has no sign-up form (see build-pages.mjs)
+// The GitHub Pages and Cloudflare versions have no sign-up form (see build-pages.mjs)
 const form = $('form');
 if (form) $('interest').innerHTML = ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX'].map(n => `<option>${n}</option>`).join('');
 
