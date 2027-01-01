@@ -18,7 +18,7 @@ test('Cloudflare version names Cloudflare as host, in both languages', () => {
 });
 
 test('GitHub Pages version works in a subfolder and collects nothing', async () => {
-  const root = '/UM-AUDIO.COM/', types = { html: 'text/html', css: 'text/css', js: 'text/javascript', png: 'image/png', jpg: 'image/jpeg' };
+  const root = '/UM-AUDIO.COM/', types = { html: 'text/html', css: 'text/css', js: 'text/javascript', json: 'application/json', png: 'image/png', jpg: 'image/jpeg' };
   const missing = [], posts = [];
   const server = createServer((req, res) => {
     if (req.method !== 'GET') posts.push(req.url);
@@ -44,7 +44,8 @@ test('GitHub Pages version works in a subfolder and collects nothing', async () 
       await page.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }));
       await page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-      assert.equal(await page.locator('form, input[type=email]').count(), 0);
+      // No sign-up form (that one would POST). The buy form is client-side (opens WhatsApp), so it stays.
+      assert.equal(await page.locator('#form').count(), 0);
       assert.match(await page.textContent('#join'), closed);
       // Every Download button points at a real installer URL (no launch-list fallback once filled).
       const hrefs = await page.locator('.download').evaluateAll(as => as.map(a => a.getAttribute('href')));

@@ -1,9 +1,8 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-Object.assign(process.env, { PORT: '0', DB_PATH: ':memory:', ADMIN_TOKEN: 'test-token', TRUST_PROXY: '1',
-  MIDTRANS_SERVER_KEY: 'test-key', SITE_URL: 'https://um-audio.test' });
-const { server, onPaid } = await import('../server.mjs');
+Object.assign(process.env, { PORT: '0', DB_PATH: ':memory:', ADMIN_TOKEN: 'test-token', TRUST_PROXY: '1' });
+const { server } = await import('../server.mjs');
 if (!server.listening) await new Promise(r => server.once('listening', r));
 const base = `http://localhost:${server.address().port}`;
 after(() => { server.close(); server.closeAllConnections(); });
@@ -21,32 +20,12 @@ test('signup validates, dedupes, exports and deletes', async () => {
   assert.match(rows[1], /^"'=a@example.com","UM RTA"/);
   assert.equal((await (await admin('DELETE', '?email=%3Da@example.com')).json()).deleted, 1);
 });
-test('checkout validates, hits Midtrans with the server-side total, and returns the URL', async () => {
-  const { createHash } = createRequire(import.meta.url)('node:crypto');
-  let sent; const realFetch = globalThis.fetch;
-  globalThis.fetch = async (u, o) => u.startsWith('https://app.sandbox.midtrans.com') ? (sent = { url: u, ...JSON.parse(o.body) }, { ok: true, json: async () => ({ redirect_url: 'https://pay/x' }) }) : realFetch(u, o);
-  try {
-    const post = (body, ip = 'p') => fetch(`http://localhost:${server.address().port}/api/checkout`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify(body) });
-    const ok = { items: ['MVOX', 'UM RTA', 'MVOX'], email: 'buyer@example.com', method: 'qris' };
-    const r = await (await post(ok)).json();
-    assert.equal(r.url, 'https://pay/x');
-    assert.equal(sent.transaction_details.gross_amount, 300000); // 150000 x 2 (MVOX de-duped)
-    assert.deepEqual(sent.enabled_payments, ['other_qris']);
-    assert.match(sent.callbacks.finish, /^https:\/\/um-audio\.test\/\?order_id=UM-\d+-[0-9a-f]{8}#buy$/);
-    for (const [bad, code] of [[{ ...ok, items: ['toString'] }, 400], [{ ...ok, items: [] }, 400], [{ ...ok, email: 'x' }, 400], [{ ...ok, method: 'constructor' }, 400]])
-      assert.equal((await post(bad, 'p' + code)).status, code);
-    // Webhook: wrong signature is refused. Correct one delivers the licence, and a replay does nothing.
-    const id = sent.transaction_details.order_id, delivered = [];
-    onPaid.run = async o => { delivered.push(o.id); };
-    const notify = (body, sign) => fetch(`http://localhost:${server.address().port}/api/midtrans`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, signature_key: sign ?? createHash('sha512').update(body.order_id + body.status_code + body.gross_amount + 'test-key').digest('hex') }) });
-    const n = { order_id: id, status_code: '200', gross_amount: '300000.00', transaction_status: 'settlement' };
-    assert.equal((await notify(n, '00')).status, 403);
-    assert.equal((await notify({ ...n, gross_amount: '1.00' })).status, 200); // amount mismatch, silent drop
-    assert.equal(delivered.length, 0);
-    assert.equal((await notify(n)).status, 200);
-    assert.equal((await notify(n)).status, 200); // replay
-    assert.deepEqual(delivered, [id]);
-  } finally { globalThis.fetch = realFetch; }
+test('prices.json is served, /api routes from the old shop are gone', async () => {
+  const base = `http://localhost:${server.address().port}`;
+  const p = await (await fetch(base + '/prices.json')).json();
+  assert.ok(p.products['UMIX Rack'] > 0);
+  for (const gone of ['/api/checkout', '/api/midtrans', '/prices'])
+    assert.equal((await fetch(base + gone, { method: 'POST' })).status, 404);
 });
 test('rate limit and unknown paths', async () => {
   let last; for (let i = 0; i < 11; i++) last = await post('{}', 'b');
@@ -72,6 +51,21 @@ test('site works in a browser, desktop and phone', async () => {
         const href = await page.locator(`[data-product="UMIX LIVE"][data-os="${os}"]`).getAttribute('href');
         assert.match(href, /^https:\/\//, `${os} button should have an absolute URL`);
       }
+      // Buy section: pick UMIX Rack + MVOX and check that the WhatsApp button builds a correct wa.me link.
+      await page.waitForFunction(() => document.querySelector('#item-0:not(:disabled)'));
+      await page.check('#item-0'); await page.check('#item-3');
+      await page.fill('#buyer', `buyer${width}@example.com`);
+      assert.match(await page.textContent('#total'), /Rp\s*300\.000/);
+      // Capture the WhatsApp link without actually navigating away (would destroy the page context).
+      await page.evaluate(() => { window._waUrl = null; window.open = u => { window._waUrl = u; return {}; }; });
+      await page.click('#pay');
+      const waUrl = await page.evaluate(() => window._waUrl);
+      assert.ok(waUrl?.startsWith('https://wa.me/6281977390781?'), 'Send proof should open wa.me');
+      const text = decodeURIComponent(new URL(waUrl).searchParams.get('text'));
+      assert.match(text, /UMIX Rack/); assert.match(text, /MVOX/);
+      assert.match(text, /300\.000/);
+      assert.ok(text.includes(`buyer${width}@example.com`));
+      await page.uncheck('#item-0'); await page.uncheck('#item-3'); // reset for the rest of the test
       const names = await page.locator('#interest option').allTextContents();
       assert.deepEqual(names, ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX']);
       for (const [i, interest] of names.entries()) if (width === 1280) assert.equal((await post({ email: 'p@example.com', interest }, 'opt' + i)).status, 200);
