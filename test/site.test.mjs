@@ -1,8 +1,9 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-Object.assign(process.env, { PORT: '0', DB_PATH: ':memory:', ADMIN_TOKEN: 'test-token', TRUST_PROXY: '1' });
-const { server } = await import('../server.mjs');
+Object.assign(process.env, { PORT: '0', DB_PATH: ':memory:', ADMIN_TOKEN: 'test-token', TRUST_PROXY: '1',
+  MIDTRANS_SERVER_KEY: 'test-key', SITE_URL: 'https://um-audio.test' });
+const { server, onPaid } = await import('../server.mjs');
 if (!server.listening) await new Promise(r => server.once('listening', r));
 const base = `http://localhost:${server.address().port}`;
 after(() => { server.close(); server.closeAllConnections(); });
@@ -19,6 +20,33 @@ test('signup validates, dedupes, exports and deletes', async () => {
   assert.equal(rows.length, 2);
   assert.match(rows[1], /^"'=a@example.com","UM RTA"/);
   assert.equal((await (await admin('DELETE', '?email=%3Da@example.com')).json()).deleted, 1);
+});
+test('checkout validates, hits Midtrans with the server-side total, and returns the URL', async () => {
+  const { createHash } = createRequire(import.meta.url)('node:crypto');
+  let sent; const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => u.startsWith('https://app.sandbox.midtrans.com') ? (sent = { url: u, ...JSON.parse(o.body) }, { ok: true, json: async () => ({ redirect_url: 'https://pay/x' }) }) : realFetch(u, o);
+  try {
+    const post = (body, ip = 'p') => fetch(`http://localhost:${server.address().port}/api/checkout`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify(body) });
+    const ok = { items: ['MVOX', 'UM RTA', 'MVOX'], email: 'buyer@example.com', method: 'qris' };
+    const r = await (await post(ok)).json();
+    assert.equal(r.url, 'https://pay/x');
+    assert.equal(sent.transaction_details.gross_amount, 300000); // 150000 x 2 (MVOX de-duped)
+    assert.deepEqual(sent.enabled_payments, ['other_qris']);
+    assert.match(sent.callbacks.finish, /^https:\/\/um-audio\.test\/\?order_id=UM-\d+-[0-9a-f]{8}#buy$/);
+    for (const [bad, code] of [[{ ...ok, items: ['toString'] }, 400], [{ ...ok, items: [] }, 400], [{ ...ok, email: 'x' }, 400], [{ ...ok, method: 'constructor' }, 400]])
+      assert.equal((await post(bad, 'p' + code)).status, code);
+    // Webhook: wrong signature is refused. Correct one delivers the licence, and a replay does nothing.
+    const id = sent.transaction_details.order_id, delivered = [];
+    onPaid.run = async o => { delivered.push(o.id); };
+    const notify = (body, sign) => fetch(`http://localhost:${server.address().port}/api/midtrans`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, signature_key: sign ?? createHash('sha512').update(body.order_id + body.status_code + body.gross_amount + 'test-key').digest('hex') }) });
+    const n = { order_id: id, status_code: '200', gross_amount: '300000.00', transaction_status: 'settlement' };
+    assert.equal((await notify(n, '00')).status, 403);
+    assert.equal((await notify({ ...n, gross_amount: '1.00' })).status, 200); // amount mismatch, silent drop
+    assert.equal(delivered.length, 0);
+    assert.equal((await notify(n)).status, 200);
+    assert.equal((await notify(n)).status, 200); // replay
+    assert.deepEqual(delivered, [id]);
+  } finally { globalThis.fetch = realFetch; }
 });
 test('rate limit and unknown paths', async () => {
   let last; for (let i = 0; i < 11; i++) last = await post('{}', 'b');
@@ -52,7 +80,11 @@ test('site works in a browser, desktop and phone', async () => {
       await page.close();
     }
     // Texts that rightly read the same in both languages
-    const same = ['Download now', 'um audio', 'UM Audio', 'UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX', 'Email', '© 2026 UM Audio', 'address not set'];
+    const same = ['Download now', 'um audio', 'UM Audio', 'UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX', 'Email', '© 2026 UM Audio', 'address not set',
+      // Audio terms commonly kept in English in Indonesian recording circles
+      'Preamp', 'Tone', 'De-esser', 'Transfer function',
+      // Words that land on the same spelling in both languages
+      'Software', 'QRIS', 'E-wallet', 'Total'];
     const texts = page => page.evaluate(() => {
       const out = [document.title], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (walk.nextNode()) out.push(walk.currentNode.nodeValue.trim());
@@ -71,7 +103,8 @@ test('site works in a browser, desktop and phone', async () => {
         const indonesian = await texts(page);
         await page.click('#lang'); const english = await texts(page); await page.click('#lang');
         assert.deepEqual(await texts(page), indonesian);
-        assert.deepEqual(english.filter((t, n) => /[a-z]/i.test(t) && t === indonesian[n] && !same.includes(t)), []);
+        // Rupiah amounts are numbers with a currency prefix; they read the same in both languages.
+        assert.deepEqual(english.filter((t, n) => /[a-z]/i.test(t) && t === indonesian[n] && !same.includes(t) && !/^Rp /.test(t)), []);
       }
     }
     await page.goto(base);
