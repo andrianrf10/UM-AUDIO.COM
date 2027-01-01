@@ -6,10 +6,15 @@ const say = (el, text) => { el.textContent = text; translate(el); };
 const form = $('form');
 if (form) $('interest').innerHTML = ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX'].map(n => `<option>${n}</option>`).join('');
 
-// Put each product's download address between the quotes. While it is empty, the button leads to the launch list.
-const downloads = { 'UMIX Rack': '', 'UMIX LIVE': '', 'UM RTA': '', 'MVOX': '' };
+// Put each product's download address for each OS between the quotes. While one is empty, its button leads to the launch list.
+const downloads = {
+  'UMIX Rack': { mac: '', windows: '' },
+  'UMIX LIVE': { mac: '', windows: '' },
+  'UM RTA':    { mac: '', windows: '' },
+  'MVOX':      { mac: '', windows: '' },
+};
 for (const a of document.querySelectorAll('.download')) {
-  const url = downloads[a.dataset.product];
+  const url = downloads[a.dataset.product]?.[a.dataset.os];
   if (url) a.href = url;
   else a.onclick = () => {
     if (form) $('interest').value = a.dataset.product;

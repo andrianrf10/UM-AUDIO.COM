@@ -27,8 +27,9 @@ function edit(name, changes) {
 edit('index.html', [
   [/<p>One email at launch\.[^<]*<\/p>/, '<p>The launch list isn’t open yet, so we aren’t collecting email addresses. Please check back here.</p>'],
   [/<form id="form">[^]*?<\/form>/, '<p id="msg" role="status"></p>'],
-  // Pages has no server, so the shop is hidden. The feature lists and the "Download" buttons stay.
-  [/<p class="price" data-price="[^"]*"><\/p>\s*<p class="acts"><a class="btn go buy"[^>]*>[^<]*<\/a><a class="btn download"/g, '<p class="acts"><a class="btn download"', 4],
+  // Pages has no server, so the shop is hidden. The feature lists and the Download buttons stay.
+  [/\s*<p class="price" data-price="[^"]*"><\/p>/g, '', 4],
+  [/<a class="btn go buy"[^>]*>[^<]*<\/a>/g, '', 4],
   [/<section class="band buy"[^]*?<\/section>/, ''],
   ['<a href="#buy">Buy</a>', ''],
 ]);

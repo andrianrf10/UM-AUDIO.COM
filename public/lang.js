@@ -26,7 +26,9 @@ const id = {
   'Eight starting presets, with every control explained in plain words': 'Delapan preset awal, dengan penjelasan sederhana untuk setiap kontrol',
   'Screens show example data. VST is a trademark of Steinberg Media Technologies GmbH.': 'Layar menampilkan data contoh. VST adalah merek dagang Steinberg Media Technologies GmbH.',
 
-  'Buy': 'Beli', 'Buy licence': 'Beli lisensi', 'Download': 'Unduh', 'Price to follow': 'Harga menyusul',
+  'Buy': 'Beli', 'Buy licence': 'Beli lisensi', 'Download': 'Unduh',
+  'Download for Mac': 'Unduh untuk Mac', 'Download for Windows': 'Unduh untuk Windows',
+  'Price to follow': 'Harga menyusul',
   'Plugin racks': 'Rak plugin',
   'Run up to 64 racks with eight VST3 plugins each. Bypass, remove or copy a plugin with one click.': 'Jalankan hingga 64 rack, masing-masing delapan plugin VST3. Bypass, hapus, atau salin plugin dengan satu klik.',
   'Song snapshots': 'Snapshot lagu',
