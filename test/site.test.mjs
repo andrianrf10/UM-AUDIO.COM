@@ -37,8 +37,6 @@ test('site works in a browser, desktop and phone', async () => {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       await page.evaluate(() => document.querySelectorAll('.product img').forEach(i => { i.loading = 'eager'; }));
       await page.waitForFunction(() => [...document.querySelectorAll('.product img')].every(i => i.complete && i.naturalWidth > 1000));
-      await page.getByText('Tuning a sound system', { exact: true }).click();
-      assert.match(await page.textContent('#chain'), /UM RTA/);
       await page.locator('.download').nth(1).click();
       assert.equal(await page.inputValue('#interest'), 'UMIX LIVE');
       assert.match(await page.textContent('#msg'), /isn’t open yet/);
@@ -64,15 +62,12 @@ test('site works in a browser, desktop and phone', async () => {
     await page.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
     for (const path of ['/', '/privacy.html']) {
       await page.goto(base + path);
-      for (const i of path === '/' ? [0, 1, 2] : [0]) {
-        if (path === '/') await page.locator('#pick label').nth(i).click();
-        assert.equal(await page.getAttribute('html', 'lang'), 'id');
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360);
-        const indonesian = await texts(page);
-        await page.click('#lang'); const english = await texts(page); await page.click('#lang');
-        assert.deepEqual(await texts(page), indonesian);
-        assert.deepEqual(english.filter((t, n) => /[a-z]/i.test(t) && t === indonesian[n] && !same.includes(t)), []);
-      }
+      assert.equal(await page.getAttribute('html', 'lang'), 'id');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360);
+      const indonesian = await texts(page);
+      await page.click('#lang'); const english = await texts(page); await page.click('#lang');
+      assert.deepEqual(await texts(page), indonesian);
+      assert.deepEqual(english.filter((t, n) => /[a-z]/i.test(t) && t === indonesian[n] && !same.includes(t)), []);
     }
     await page.goto(base);
     await page.route('**/api/signup', r => r.fulfill({ status: 429, json: { error: 'Too many tries. Please wait a minute.' } }));

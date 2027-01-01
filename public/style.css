@@ -11,7 +11,7 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--blue);color:var(--on);padding:10px;z-index:2}
 .band{padding:clamp(40px,6vw,84px) max(16px,calc((100vw - 1200px)/2),4vw)}
 .dark{background:var(--raise)}
-.white{background:var(--panel)}.blush{background:var(--raise)}
+.white{background:var(--panel)}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;background:#111;padding:10px max(16px,calc((100vw - 1200px)/2),4vw)}
 .logo{display:flex;align-items:center;gap:12px;margin-right:auto;font:600 24px 'Inter Tight',system-ui,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;gap:0 30px;margin-right:auto}nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
@@ -29,25 +29,10 @@ select,input[type=email]{font:16px 'Inter Tight',system-ui,sans-serif;min-height
 .product img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
 .product h3{font-size:30px;margin-bottom:10px}.product ul{padding-left:20px;margin:14px 0}
 .download{display:inline-flex;align-items:center;margin-top:8px;padding:0 24px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}.download:hover{background:#7cc4ff;border-color:#7cc4ff}
-/* chooser */
-.pick{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:26px 0}
-.pick label{position:relative;display:flex;align-items:center;min-height:48px;padding:0 18px;border:2px solid var(--line);background:var(--raise);border-radius:12px;font-weight:600;cursor:pointer}
-.pick input{position:absolute;opacity:0}
-.pick label:has(:checked){background:var(--blue);border-color:var(--blue);color:var(--on)}.pick label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-radius:20px;padding:26px;gap:20px}
-.chain svg{display:block;width:100%;height:150px}
-.chain div+div{border-left:2px dashed #5b6673;padding-left:20px}
-.chain h3{margin:14px 0 4px}
 #join h2+p{margin-top:10px}
-#why{margin-top:20px;font-size:19px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:34px}.three p{margin-top:8px}
-details{border-top:1px solid var(--line);padding:6px 0}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{font:600 21px/1.3 'Inter Tight',sans-serif;padding:12px 0;cursor:pointer}details p{padding-bottom:16px}
-.guides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:30px 60px}
 form{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-top:26px}
 form label{display:grid;gap:5px;font-weight:600;flex:1 1 230px}
 #msg{flex-basis:100%;min-height:1.6em;font-weight:600}.trap{position:absolute;left:-9999px}
 footer{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding:20px max(16px,calc((100vw - 1200px)/2),4vw);background:var(--bg);color:var(--mut);border-top:1px solid var(--line)}
 footer span{margin-right:auto}
-@media(max-width:760px){.hero{align-items:end;min-height:min(80vh,620px);background-image:linear-gradient(0deg,#101213f2,#101213b3 45%,#10121326),linear-gradient(#0000,#0000),url(hero.jpg)}header{column-gap:8px}.logo{gap:8px;font-size:20px}.logo img{width:40px;height:40px}.pill{padding:0 16px}header nav{order:1;width:100%;gap:0 20px}nav a{font-size:13px;letter-spacing:.04em}.guides,.three,.product{grid-template-columns:minmax(0,1fr)}
-.chain{grid-template-columns:minmax(0,1fr)}.chain div+div{border-left:0;border-top:2px dashed #5b6673;padding:20px 0 0}.chain svg{height:110px}}
+@media(max-width:760px){.hero{align-items:end;min-height:min(80vh,620px);background-image:linear-gradient(0deg,#101213f2,#101213b3 45%,#10121326),linear-gradient(#0000,#0000),url(hero.jpg)}header{column-gap:8px}.logo{gap:8px;font-size:20px}.logo img{width:40px;height:40px}.pill{padding:0 16px}header nav{order:1;width:100%;gap:0 20px}nav a{font-size:13px;letter-spacing:.04em}.product{grid-template-columns:minmax(0,1fr)}}

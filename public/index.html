@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>UM Audio</title>
-<meta name="claude:search" content="Website for UM Audio, which makes audio software. Visitors see four tools (UMIX Rack, UMIX LIVE, UM RTA and MVOX) with screenshots, pick a job to see which tool fits, read recording guides and join the launch list. In English and Indonesian. Near-black panels with blue controls and coloured channel labels.">
+<meta name="claude:search" content="Website for UM Audio, which makes audio software. Visitors see four tools (UMIX Rack, UMIX LIVE, UM RTA and MVOX) with screenshots and join the launch list. In English and Indonesian. Near-black panels with blue controls and coloured channel labels.">
 <meta name="description" content="Software for live sound, system measurement and VST plugins: UMIX Rack, UMIX LIVE, UM RTA and MVOX.">
 <meta property="og:title" content="UM Audio"><meta property="og:description" content="Software for live sound, system measurement and VST plugins.">
 <link rel="icon" href="favicon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,22 +27,6 @@
 <ul><li>Compressor, preamp, tone and de-esser in any order</li><li>Loudness matching for a fair before and after</li><li>Eight starting presets, with every control explained in plain words</li></ul>
 <a class="btn go download" href="#join" data-product="MVOX">Download now</a></div></article>
 <p class="note">Screens show example data. VST is a trademark of Steinberg Media Technologies GmbH.</p></section>
-
-<section class="band white" id="setup"><h2>What are you working on?</h2>
-<fieldset class="pick" id="pick"><legend class="skip">Choose what you are working on</legend></fieldset>
-<div aria-live="polite"><div class="chain" id="chain"></div><p id="why"></p></div></section>
-
-<section class="band"><h2>How we build them</h2><div class="three">
-<div><h3>Plan for things going wrong</h3><p>UMIX Rack checks each plugin in a separate process before you use it, and copies unsaved changes every 20 seconds.</p></div>
-<div><h3>Show what’s uncertain</h3><p>UM RTA leaves out parts of the curve below your coherence limit. If the delay is unclear, it asks you to try again.</p></div>
-<div><h3>Compare fairly</h3><p>MVOX plays the before and after equally loud, so a louder setting can’t win just by being louder.</p></div></div></section>
-
-<section class="band blush" id="guides"><div class="guides"><div><h2>Useful with any gear</h2></div><div>
-<details open><summary>How loud should I record?</summary><p>Play the loudest part of the song and turn the gain up until the meter peaks around −12 dBFS. That leaves room for the take where you get excited. At 24 bits, a quiet recording can be turned up later. A clipped one can’t be repaired cleanly.</p></details>
-<details><summary>Why do I hear myself late?</summary><p>Your computer collects sound in small blocks, called the buffer. At 48 kHz, a 128-sample buffer adds about 2.7 ms each way, and 1,024 samples adds about 21 ms. Use a small buffer while recording and a large one while mixing. If you hear crackles, go up one size.</p></details>
-<details><summary>Can I record electric guitar without an amp?</summary><p>Yes. Plug into an input marked instrument or Hi-Z, not a line input, which can make the guitar sound dull. Record the clean signal and add an amp simulation afterwards, so you can change your mind about the tone.</p></details>
-<details><summary>When do I need phantom power?</summary><p>Most condenser microphones need +48 V. Dynamic microphones don’t. Turn your speakers down before switching it, and check the manual before using it with an older ribbon microphone.</p></details>
-</div></div></section>
 
 <section class="band white" id="join"><h2>Hear when it’s ready</h2><p>One email at launch. Tell us what you’d use first and it helps us decide what to finish first.</p>
 <form id="form"><label for="email">Email<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
