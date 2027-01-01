@@ -33,9 +33,9 @@ test('GitHub Pages version works in a subfolder and collects nothing', async () 
   const { chromium } = createRequire(import.meta.url)('playwright');
   const browser = await chromium.launch();
   try {
-    for (const [locale, width, closed, download, privacy] of [
-      ['en-US', 1280, /isn’t open yet, so we aren’t collecting/, 'This download isn’t open yet.', /doesn’t collect or store[^]*GitHub Pages/],
-      ['id-ID', 360, /belum dibuka, jadi kami belum/, 'Unduhan ini belum dibuka.', /tidak mengumpulkan[^]*GitHub Pages/],
+    for (const [locale, width, closed, privacy] of [
+      ['en-US', 1280, /isn’t open yet, so we aren’t collecting/, /doesn’t collect or store[^]*GitHub Pages/],
+      ['id-ID', 360, /belum dibuka, jadi kami belum/, /tidak mengumpulkan[^]*GitHub Pages/],
     ]) {
       const page = await browser.newPage({ locale, viewport: { width, height: 860 } });
       const errors = []; page.on('pageerror', e => errors.push(e.message));
@@ -46,8 +46,10 @@ test('GitHub Pages version works in a subfolder and collects nothing', async () 
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert.equal(await page.locator('form, input[type=email]').count(), 0);
       assert.match(await page.textContent('#join'), closed);
-      await page.locator('.download').first().click();
-      assert.equal(await page.textContent('#msg'), download);
+      // Every Download button points at a real installer URL (no launch-list fallback once filled).
+      const hrefs = await page.locator('.download').evaluateAll(as => as.map(a => a.getAttribute('href')));
+      assert.equal(hrefs.length, 8); // four products x two OSes
+      assert.ok(hrefs.every(h => /^https:\/\//.test(h)), 'every download has an absolute URL');
       if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}/${locale}.png` });
       await page.click('footer a');
       assert.match(await page.textContent('main'), privacy);

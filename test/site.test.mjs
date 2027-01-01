@@ -67,9 +67,11 @@ test('site works in a browser, desktop and phone', async () => {
       await page.waitForFunction(() => [...document.querySelectorAll('.product img')].every(i => i.complete && i.naturalWidth > 1000));
       await page.getByText('Tuning a sound system', { exact: true }).click();
       assert.match(await page.textContent('#chain'), /UM RTA/);
-      await page.locator('[data-product="UMIX LIVE"].download').first().click();
-      assert.equal(await page.inputValue('#interest'), 'UMIX LIVE');
-      assert.match(await page.textContent('#msg'), /isn’t open yet/);
+      // Downloads point at the installers. No onclick fallback fires once the href is set.
+      for (const os of ['mac', 'windows']) {
+        const href = await page.locator(`[data-product="UMIX LIVE"][data-os="${os}"]`).getAttribute('href');
+        assert.match(href, /^https:\/\//, `${os} button should have an absolute URL`);
+      }
       const names = await page.locator('#interest option').allTextContents();
       assert.deepEqual(names, ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX']);
       for (const [i, interest] of names.entries()) if (width === 1280) assert.equal((await post({ email: 'p@example.com', interest }, 'opt' + i)).status, 200);
