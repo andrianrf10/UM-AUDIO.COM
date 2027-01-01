@@ -8,10 +8,10 @@ if (form) $('interest').innerHTML = ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX']
 
 // Put each product's download address for each OS between the quotes. While one is empty, its button leads to the launch list.
 const downloads = {
-  'UMIX Rack': { mac: '', windows: '' },
-  'UMIX LIVE': { mac: '', windows: '' },
-  'UM RTA':    { mac: '', windows: '' },
-  'MVOX':      { mac: '', windows: '' },
+  'UMIX Rack': { mac: 'https://github.com/umaudio/umix-rack/actions/runs/53100185156/artifacts/18386357047', windows: 'https://github.com/umaudio/umix-rack/actions/runs/53100188233/artifacts/18387201041' },
+  'UMIX LIVE': { mac: 'https://github.com/umaudio/UMIX-LIVE/actions/runs/53099080830/artifacts/18385339260', windows: 'https://github.com/umaudio/UMIX-LIVE/actions/runs/53099083874/artifacts/18386152996' },
+  'UM RTA':    { mac: 'https://github.com/umaudio/umrta/actions/runs/53160410251/artifacts/18410351882',     windows: 'https://github.com/umaudio/umrta/actions/runs/53160413013/artifacts/18410748164' },
+  'MVOX':      { mac: 'https://github.com/umaudio/vocalin/actions/runs/52973859119/artifacts/18333791275',   windows: 'https://github.com/umaudio/vocalin/actions/runs/52973859119/artifacts/18333958268' },
 };
 for (const a of document.querySelectorAll('.download')) {
   const url = downloads[a.dataset.product]?.[a.dataset.os];
