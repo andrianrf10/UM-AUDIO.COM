@@ -1,32 +1,83 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>UM Audio</title>
-<meta name="claude:search" content="Website for UM Audio, which makes audio software. Visitors see four tools (UMIX Rack, UMIX LIVE, UM RTA and MVOX) with screenshots, pick a job to see which tool fits, read recording guides and join the launch list. In English and Indonesian. Near-black panels with blue controls and coloured channel labels.">
+<meta name="claude:search" content="Website and shop for UM Audio, which makes audio software. Visitors read the features of four tools (UMIX Rack, UMIX LIVE, UM RTA and MVOX) with screenshots, buy a licence with QRIS, virtual account, e-wallet or card, pick a job to see which tool fits, read recording guides and join the launch list. In English and Indonesian. Near-black panels with blue controls and coloured channel labels.">
 <meta name="description" content="Software for live sound, system measurement and VST plugins: UMIX Rack, UMIX LIVE, UM RTA and MVOX.">
 <meta property="og:title" content="UM Audio"><meta property="og:description" content="Software for live sound, system measurement and VST plugins.">
 <link rel="icon" href="favicon.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="logo" href="#main"><img src="logo.png" width="48" height="48" alt="">UM Audio</a><nav aria-label="Main"><a href="#products">Products</a></nav><button id="lang" type="button" lang="id" aria-label="Bahasa Indonesia (ID)">ID</button><a class="pill" href="#join">Launch list</a></header>
+<header><a class="logo" href="#main"><img src="logo.png" width="48" height="48" alt="">UM Audio</a><nav aria-label="Main"><a href="#products">Products</a><a href="#buy">Buy</a></nav><button id="lang" type="button" lang="id" aria-label="Bahasa Indonesia (ID)">ID</button><a class="pill" href="#join">Launch list</a></header>
 <main id="main">
 <section class="band hero">
 <h1>We make software for live sound, system measurement and VST plugins.</h1></section>
 
 <section class="band dark" id="products" aria-label="Products">
 <article class="product"><img src="umix-rack.png" width="1440" height="900" alt="UMIX Rack showing eight channel strips with plugin slots, meters and faders, and a list of song snapshots"><div><h3>UMIX Rack</h3><p>Run VST3 plugins on console channels from a laptop.</p>
-<ul><li>Up to 64 racks with eight plugins each</li><li>One snapshot per song, recalled by tap, key, MIDI or OSC</li><li>Built-in preamp, EQ, compressor, gate, limiter, echo and room</li></ul>
-<a class="btn go download" href="#join" data-product="UMIX Rack">Download now</a></div></article>
+<p class="price" data-price="UMIX Rack"></p>
+<p class="acts"><a class="btn go buy" href="#buy" data-product="UMIX Rack">Buy licence</a><a class="btn download" href="#join" data-product="UMIX Rack">Download</a></p></div>
+<ul class="feats">
+<li><h4>Plugin racks</h4><p>Run up to 64 racks with eight VST3 plugins each. Bypass, remove or copy a plugin with one click.</p></li>
+<li><h4>Song snapshots</h4><p>Store one snapshot per song, then recall it by tap, key, MIDI or OSC. Prev and Next step through the set.</p></li>
+<li><h4>Built-in processors</h4><p>Preamp, EQ, compressor, gate, limiter, echo and room are included, so a channel works before you add other plugins.</p></li>
+<li><h4>Groups and main</h4><p>Send the drum channels to one group and on to the main, then process them together.</p></li>
+<li><h4>Meters in view</h4><p>Each strip has a needle VU and left and right level meters. Sample rate, buffer size and CPU load stay at the top.</p></li>
+<li><h4>Quick bypass</h4><p>Bypass one rack, or every rack at once from the top bar, to hear the channels without processing.</p></li>
+</ul></article>
 <article class="product"><img src="umix-live.png" width="1960" height="1000" loading="lazy" alt="UMIX LIVE mixing console with a fader and meter on every channel, coloured group, monitor, matrix and main buses, and a list of snapshots"><div><h3>UMIX LIVE</h3><p>Digital mixing console.</p>
-<ul><li>Up to 64 racks with eight plugins each</li><li>A fader on every rack</li><li>16 buses: main, group, aux, monitor and matrix</li></ul>
-<a class="btn go download" href="#join" data-product="UMIX LIVE">Download now</a></div></article>
+<p class="price" data-price="UMIX LIVE"></p>
+<p class="acts"><a class="btn go buy" href="#buy" data-product="UMIX LIVE">Buy licence</a><a class="btn download" href="#join" data-product="UMIX LIVE">Download</a></p></div>
+<ul class="feats">
+<li><h4>A fader on every rack</h4><p>Each strip carries its fader, pan, mute, solo, bypass and level meters, so you can mix from one screen.</p></li>
+<li><h4>16 buses</h4><p>Main, group, aux, monitor and matrix buses each have their own colour, so you can find them quickly.</p></li>
+<li><h4>Monitor sends</h4><p>Send each channel to the stage monitors at its own level, and feed the front fills from a matrix.</p></li>
+<li><h4>Input and preamp</h4><p>Pick a mono or stereo input, set the gain, flip the polarity and add a preamp with a low cut.</p></li>
+<li><h4>Plugins on every channel</h4><p>Up to 64 racks take eight plugins each, on inputs and buses alike.</p></li>
+<li><h4>Show snapshots</h4><p>Save the mix for each song and recall it from the list beside the faders.</p></li>
+</ul></article>
 <article class="product"><img src="um-rta.png" width="1360" height="860" loading="lazy" alt="UM RTA in Indonesian, showing impulse response, phase and magnitude curves beside a sound level reading"><div><h3>UM RTA</h3><p>Measure a sound system with one measurement microphone, then line up the speakers and tune the EQ.</p>
-<ul><li>Spectrum, transfer function, sound level and reverb time</li><li>Delay alignment, crossover, Auto EQ and subwoofer planning</li><li>Works offline without an account, in Indonesian or English</li></ul>
-<a class="btn go download" href="#join" data-product="UM RTA">Download now</a></div></article>
-<article class="product"><img src="mvox.png" width="1440" height="900" loading="lazy" alt="MVOX voice channel strip with knobs, switches and a needle meter"><div><h3>MVOX</h3><p>Record and mix with an all-tube vocal processor.</p>
-<ul><li>Compressor, preamp, tone and de-esser in any order</li><li>Loudness matching for a fair before and after</li><li>Eight starting presets, with every control explained in plain words</li></ul>
-<a class="btn go download" href="#join" data-product="MVOX">Download now</a></div></article>
+<p class="price" data-price="UM RTA"></p>
+<p class="acts"><a class="btn go buy" href="#buy" data-product="UM RTA">Buy licence</a><a class="btn download" href="#join" data-product="UM RTA">Download</a></p></div>
+<ul class="feats">
+<li><h4>Spectrum and sound level</h4><p>Watch the live spectrum beside LA Fast, LC peak and LAeq readings, and measure the reverb time.</p></li>
+<li><h4>Transfer function</h4><p>See impulse response, phase, magnitude and coherence together on one screen.</p></li>
+<li><h4>Delay alignment</h4><p>Find the delay with one button. The result shows milliseconds, distance and polarity, with fine steps of 0.01 ms.</p></li>
+<li><h4>Crossover, EQ and subs</h4><p>Set the crossover, tune with Auto EQ and plan the subwoofers, each on its own tab.</p></li>
+<li><h4>Signal generator</h4><p>Play pink noise, white noise or a sine from the app and choose the level and output channels.</p></li>
+<li><h4>Works offline</h4><p>Use it at the venue without internet or an account, in Indonesian or English.</p></li>
+</ul></article>
+<article class="product"><img src="mvox.png" width="1440" height="900" loading="lazy" alt="MVOX voice channel strip with knobs, switches and a needle meter"><div><h3>MVOX</h3><p>Record and mix with an all-tube vocal processor. Eight presets get you started, and every control is explained in plain words.</p>
+<p class="price" data-price="MVOX"></p>
+<p class="acts"><a class="btn go buy" href="#buy" data-product="MVOX">Buy licence</a><a class="btn download" href="#join" data-product="MVOX">Download</a></p></div>
+<ul class="feats">
+<li><h4>Four stages, any order</h4><p>Move the compressor, preamp, tone and de-esser until the chain suits the voice.</p></li>
+<li><h4>Preamp</h4><p>Choose mic, line or instrument, then set gain, polarity and an 80 or 120 Hz low cut.</p></li>
+<li><h4>Compressor</h4><p>One amount knob sets the squeeze. Attack and release each have five speeds, from fast to slow.</p></li>
+<li><h4>Tone</h4><p>Cut or add lows and highs, dip the mids, and choose the frequency for each band.</p></li>
+<li><h4>De-esser</h4><p>Aim at 3, 6, 9 or 12 kHz and listen to only the esses while you set the amount.</p></li>
+<li><h4>Fair comparison</h4><p>Switch between settings A and B with the loudness matched, then export the result as WAV.</p></li>
+</ul></article>
 <p class="note">Screens show example data. VST is a trademark of Steinberg Media Technologies GmbH.</p></section>
+
+<section class="band buy" id="buy"><h2>Buy a licence</h2><p>Choose your software and how you want to pay. You finish the payment on Midtrans’ secure page.</p>
+<form id="order">
+<fieldset class="pickgroup"><legend>Software</legend>
+<label class="row"><input type="checkbox" id="item-0" name="item" value="UMIX Rack"><span>UMIX Rack</span><b data-price="UMIX Rack"></b></label>
+<label class="row"><input type="checkbox" id="item-1" name="item" value="UMIX LIVE"><span>UMIX LIVE</span><b data-price="UMIX LIVE"></b></label>
+<label class="row"><input type="checkbox" id="item-2" name="item" value="UM RTA"><span>UM RTA</span><b data-price="UM RTA"></b></label>
+<label class="row"><input type="checkbox" id="item-3" name="item" value="MVOX"><span>MVOX</span><b data-price="MVOX"></b></label>
+</fieldset>
+<fieldset class="pickgroup"><legend>Payment method</legend>
+<label class="row"><input type="radio" id="pay-qris" name="method" value="qris" checked><span>QRIS<small>Scan with any bank or e-wallet app</small></span></label>
+<label class="row"><input type="radio" id="pay-bank" name="method" value="bank"><span>Bank transfer<small>Virtual account number</small></span></label>
+<label class="row"><input type="radio" id="pay-ewallet" name="method" value="ewallet"><span>E-wallet<small>GoPay or ShopeePay</small></span></label>
+<label class="row"><input type="radio" id="pay-card" name="method" value="card"><span>Credit or debit card<small>Visa, Mastercard or JCB</small></span></label>
+</fieldset>
+<div class="sum"><h3>Your order</h3><ul id="lines"></ul><p class="total"><span>Total</span><b id="total"></b></p>
+<label for="buyer">Email for your licence<input id="buyer" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<button class="go" id="pay">Continue to payment</button><p id="order-msg" role="status"></p></div>
+</form></section>
 
 <section class="band white" id="setup"><h2>What are you working on?</h2>
 <fieldset class="pick" id="pick"><legend class="skip">Choose what you are working on</legend></fieldset>

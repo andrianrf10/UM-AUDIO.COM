@@ -1,6 +1,6 @@
 FROM node:22-slim
 WORKDIR /app
-COPY package.json server.mjs ./
+COPY package.json server.mjs prices.json ./
 COPY public ./public
 ENV NODE_ENV=production DB_PATH=/data/signups.db
 VOLUME /data

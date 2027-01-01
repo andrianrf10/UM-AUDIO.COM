@@ -41,6 +41,55 @@ function showSetup(i) {
 $('pick').onchange = e => showSetup(+e.target.value);
 showSetup(0);
 
+// Shop. Prices live in /prices, which the server also reads, so the page and the charge always agree.
+// The GitHub Pages and Cloudflare versions have no shop (see build-pages.mjs).
+const order = $('order'), rupiah = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+let prices = {};
+const picks = order ? [...order.querySelectorAll('[name=item]')] : [];
+const total = () => {
+  if (!order) return [];
+  const on = picks.filter(p => p.checked && prices[p.value]);
+  $('lines').replaceChildren(...on.map(p => {
+    const li = document.createElement('li'), name = document.createElement('span'), cost = document.createElement('b');
+    name.textContent = p.value; cost.textContent = rupiah(prices[p.value]); li.append(name, cost); return li;
+  }));
+  if (!on.length) { const li = document.createElement('li'); li.textContent = 'Nothing chosen yet.'; $('lines').append(li); }
+  $('total').textContent = rupiah(on.reduce((sum, p) => sum + prices[p.value], 0));
+  translate($('lines'));
+  return on.map(p => p.value);
+};
+if (order) {
+  order.onchange = () => { total(); $('order-msg').textContent = ''; };
+  for (const b of document.querySelectorAll('.buy')) b.onclick = () => {
+    const p = picks.find(p => p.value === b.dataset.product);
+    if (!p.checked && !p.disabled) p.click();
+  };
+  fetch('/prices').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
+    prices = d.products ?? {};
+    for (const el of document.querySelectorAll('[data-price]')) say(el, prices[el.dataset.price] ? rupiah(prices[el.dataset.price]) : 'Price to follow');
+    for (const p of picks) p.disabled = !prices[p.value];
+    total();
+  });
+}
+if (order) order.onsubmit = async e => {
+  e.preventDefault();
+  const items = total(), msg = $('order-msg');
+  if (!items.length) { say(msg, 'Choose at least one product.'); return; }
+  if (window.claude) { say(msg, 'This is a design preview. No order was made and nothing was charged.'); return; }
+  $('pay').disabled = true; say(msg, 'Opening the payment page…');
+  try {
+    const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items, email: $('buyer').value, method: order.elements.method.value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    location.href = d.url;
+  } catch (err) {
+    say(msg, err instanceof TypeError || err instanceof SyntaxError ? 'We couldn’t open the payment page. Nothing was charged, so please try again.' : err.message);
+    $('pay').disabled = false;
+  }
+};
+// Midtrans sends the buyer back to /?order_id=…#buy. Only its message to the server proves the payment.
+if (order && new URLSearchParams(location.search).has('order_id')) say($('order-msg'), 'Thank you. We’ll email your licence once Midtrans confirms the payment.');
+
 if (form) form.onsubmit = async e => {
   e.preventDefault();
   const button = e.target.querySelector('button'), msg = $('msg');
