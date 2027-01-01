@@ -18,17 +18,16 @@ Workers Builds, connected to this repository, publishes every push to `main`. `w
 4. Point the domain at the host, turn on HTTPS, use `/health` for uptime checks and back up `/data`.
 5. Have the privacy page checked for the countries you sell in.
 
-## Payments (Midtrans)
-Prices live in `prices.json`. The server reads this file, so the amount charged always matches what the page showed.
+## Payments (QRIS + WhatsApp)
+Prices live in `prices.json`. The page fetches `prices.json` and builds a WhatsApp deep-link (`https://wa.me/6281977390781?text=...`) with the items, total and buyer email. The buyer scans the QRIS, pays, then taps the button to open WhatsApp and attaches the payment proof.
 
-To take payments:
-1. Create a Midtrans account and get the Server Key.
-2. Set `MIDTRANS_SERVER_KEY` and `SITE_URL` (e.g. `https://um-audio.com`). Add `MIDTRANS_LIVE=1` only for real charges; otherwise the sandbox is used.
-3. In the Midtrans dashboard, set the Payment Notification URL to `<SITE_URL>/api/midtrans`.
-4. Fill in `onPaid.run` in `server.mjs` to deliver the licence. It is called once per order, retried by Midtrans if it throws.
-5. Test end-to-end in the sandbox before switching to live.
+To operate the shop:
+1. Replace `public/qris.png` with your real QRIS (keep the filename). A 400×400 placeholder is shipped so the layout works.
+2. Edit prices in `prices.json` when needed.
+3. To change the WhatsApp number, edit `WHATSAPP` at the top of `public/app.js` (use international format, no leading 0 — `62…` for Indonesia).
+4. When a payment arrives on WhatsApp, reply with the licence by email — the order details are in the message the buyer sent.
 
-Without these env vars the buy page shows prices but the checkout is off. GitHub Pages and Cloudflare have no server, so the buy section isn't shown there (`build-pages.mjs` strips it).
+No server keys, no webhooks. The buy section is fully client-side, so it works on GitHub Pages as well as on the Node server.
 
 ## Downloads
 Put each product's download address in `downloads` at the top of `public/app.js`. While one is empty, its button leads to the launch list.

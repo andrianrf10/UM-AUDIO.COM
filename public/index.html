@@ -60,7 +60,7 @@
 </ul></article>
 <p class="note">Screens show example data. VST is a trademark of Steinberg Media Technologies GmbH.</p></section>
 
-<section class="band buy" id="buy"><h2>Buy a licence</h2><p>Choose your software and how you want to pay. You finish the payment on Midtrans’ secure page.</p>
+<section class="band buy" id="buy"><h2>Buy a licence</h2><p>Pay with QRIS, then send the payment proof on WhatsApp so we can email your licence.</p>
 <form id="order">
 <fieldset class="pickgroup"><legend>Software</legend>
 <label class="row"><input type="checkbox" id="item-0" name="item" value="UMIX Rack"><span>UMIX Rack</span><b data-price="UMIX Rack"></b></label>
@@ -68,15 +68,13 @@
 <label class="row"><input type="checkbox" id="item-2" name="item" value="UM RTA"><span>UM RTA</span><b data-price="UM RTA"></b></label>
 <label class="row"><input type="checkbox" id="item-3" name="item" value="MVOX"><span>MVOX</span><b data-price="MVOX"></b></label>
 </fieldset>
-<fieldset class="pickgroup"><legend>Payment method</legend>
-<label class="row"><input type="radio" id="pay-qris" name="method" value="qris" checked><span>QRIS<small>Scan with any bank or e-wallet app</small></span></label>
-<label class="row"><input type="radio" id="pay-bank" name="method" value="bank"><span>Bank transfer<small>Virtual account number</small></span></label>
-<label class="row"><input type="radio" id="pay-ewallet" name="method" value="ewallet"><span>E-wallet<small>GoPay or ShopeePay</small></span></label>
-<label class="row"><input type="radio" id="pay-card" name="method" value="card"><span>Credit or debit card<small>Visa, Mastercard or JCB</small></span></label>
-</fieldset>
+<div class="qrpay"><h3>Pay with QRIS</h3>
+<img src="qris.png" width="320" height="320" alt="UM Audio QRIS code" id="qr">
+<p>Scan with any bank or e-wallet app. Total to pay: <b id="qramount">—</b></p></div>
 <div class="sum"><h3>Your order</h3><ul id="lines"></ul><p class="total"><span>Total</span><b id="total"></b></p>
 <label for="buyer">Email for your licence<input id="buyer" name="email" type="email" autocomplete="email" maxlength="254" required></label>
-<button class="go" id="pay">Continue to payment</button><p id="order-msg" role="status"></p></div>
+<p class="steps"><span>After paying:</span><span>1. Take a photo of the payment proof.</span><span>2. Tap the WhatsApp button — the chat opens with your order details.</span><span>3. Attach the photo in WhatsApp and send.</span></p>
+<button class="go" id="pay" type="submit">Send proof on WhatsApp</button><p id="order-msg" role="status"></p></div>
 </form></section>
 
 <section class="band white" id="setup"><h2>What are you working on?</h2>

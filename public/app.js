@@ -46,54 +46,52 @@ function showSetup(i) {
 $('pick').onchange = e => showSetup(+e.target.value);
 showSetup(0);
 
-// Shop. Prices live in /prices, which the server also reads, so the page and the charge always agree.
-// The GitHub Pages and Cloudflare versions have no shop (see build-pages.mjs).
+// Shop. Prices live in prices.json, served as a static file so the same fetch works on GitHub Pages and on the Node server.
 const order = $('order'), rupiah = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const WHATSAPP = '6281977390781'; // 0819‑7739‑0781 in wa.me's international format (62 for Indonesia, leading 0 dropped)
 let prices = {};
 const picks = order ? [...order.querySelectorAll('[name=item]')] : [];
 const total = () => {
-  if (!order) return [];
+  if (!order) return { items: [], amount: 0 };
   const on = picks.filter(p => p.checked && prices[p.value]);
   $('lines').replaceChildren(...on.map(p => {
     const li = document.createElement('li'), name = document.createElement('span'), cost = document.createElement('b');
     name.textContent = p.value; cost.textContent = rupiah(prices[p.value]); li.append(name, cost); return li;
   }));
   if (!on.length) { const li = document.createElement('li'); li.textContent = 'Nothing chosen yet.'; $('lines').append(li); }
-  $('total').textContent = rupiah(on.reduce((sum, p) => sum + prices[p.value], 0));
+  const amount = on.reduce((sum, p) => sum + prices[p.value], 0);
+  $('total').textContent = rupiah(amount);
+  $('qramount').textContent = amount ? rupiah(amount) : '—';
   translate($('lines'));
-  return on.map(p => p.value);
+  return { items: on.map(p => p.value), amount };
 };
 if (order) {
   order.onchange = () => { total(); $('order-msg').textContent = ''; };
   for (const b of document.querySelectorAll('.buy')) b.onclick = () => {
     const p = picks.find(p => p.value === b.dataset.product);
-    if (!p.checked && !p.disabled) p.click();
+    if (p && !p.checked && !p.disabled) p.click();
   };
-  fetch('/prices').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
+  fetch('./prices.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
     prices = d.products ?? {};
     for (const el of document.querySelectorAll('[data-price]')) say(el, prices[el.dataset.price] ? rupiah(prices[el.dataset.price]) : 'Price to follow');
     for (const p of picks) p.disabled = !prices[p.value];
     total();
   });
+  order.onsubmit = e => {
+    e.preventDefault();
+    const { items, amount } = total(), msg = $('order-msg'), email = $('buyer').value.trim();
+    if (!items.length) { say(msg, 'Choose at least one product.'); return; }
+    if (!email || !$('buyer').checkValidity()) { say(msg, 'Please check the email address.'); $('buyer').focus(); return; }
+    // WhatsApp's wa.me link can't attach files, so the buyer attaches the payment photo in the chat.
+    const text = `Halo UM Audio, saya sudah membayar QRIS untuk:\n${items.map(n => `- ${n} (${rupiah(prices[n])})`).join('\n')}\n\nTotal: ${rupiah(amount)}\nEmail untuk lisensi: ${email}\n\nBukti pembayaran saya lampirkan di chat ini.`;
+    // window.open is blocked in the Claude preview, so fall back to navigation there.
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    if (window.claude) { say(msg, 'This is a design preview. WhatsApp won’t open here.'); return; }
+    const w = window.open(url, '_blank', 'noopener');
+    if (!w) location.href = url;
+    say(msg, 'Opening WhatsApp. Attach the payment proof and send the message.');
+  };
 }
-if (order) order.onsubmit = async e => {
-  e.preventDefault();
-  const items = total(), msg = $('order-msg');
-  if (!items.length) { say(msg, 'Choose at least one product.'); return; }
-  if (window.claude) { say(msg, 'This is a design preview. No order was made and nothing was charged.'); return; }
-  $('pay').disabled = true; say(msg, 'Opening the payment page…');
-  try {
-    const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items, email: $('buyer').value, method: order.elements.method.value }) });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error);
-    location.href = d.url;
-  } catch (err) {
-    say(msg, err instanceof TypeError || err instanceof SyntaxError ? 'We couldn’t open the payment page. Nothing was charged, so please try again.' : err.message);
-    $('pay').disabled = false;
-  }
-};
-// Midtrans sends the buyer back to /?order_id=…#buy. Only its message to the server proves the payment.
-if (order && new URLSearchParams(location.search).has('order_id')) say($('order-msg'), 'Thank you. We’ll email your licence once Midtrans confirms the payment.');
 
 if (form) form.onsubmit = async e => {
   e.preventDefault();

@@ -12,6 +12,8 @@ if (!host) throw new Error('Use one of: ' + Object.keys(hosts).join(', '));
 const dir = new URL('dist/', import.meta.url);
 rmSync(dir, { recursive: true, force: true });
 cpSync(new URL('public/', import.meta.url), dir, { recursive: true });
+// prices.json lives at the repo root (server.mjs reads it from there); copy it alongside the static files too.
+cpSync(new URL('prices.json', import.meta.url), new URL('prices.json', dir));
 
 function edit(name, changes) {
   const path = new URL(name, dir);
@@ -27,11 +29,7 @@ function edit(name, changes) {
 edit('index.html', [
   [/<p>One email at launch\.[^<]*<\/p>/, '<p>The launch list isn’t open yet, so we aren’t collecting email addresses. Please check back here.</p>'],
   [/<form id="form">[^]*?<\/form>/, '<p id="msg" role="status"></p>'],
-  // Pages has no server, so the shop is hidden. The feature lists and the Download buttons stay.
-  [/\s*<p class="price" data-price="[^"]*"><\/p>/g, '', 4],
-  [/<a class="btn go buy"[^>]*>[^<]*<\/a>/g, '', 4],
-  [/<section class="band buy"[^]*?<\/section>/, ''],
-  ['<a href="#buy">Buy</a>', ''],
+  // The buy section is client-side only (QRIS image + WhatsApp link), so it works on Pages.
 ]);
 edit('privacy.html', [
   [/<p>If you join the launch list,[^<]*<\/p>/, '<p>The launch list isn’t open yet, so this site doesn’t collect or store your email address.</p>'],
