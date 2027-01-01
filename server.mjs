@@ -6,9 +6,12 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 const { PORT = 3000, DB_PATH = 'signups.db', ADMIN_TOKEN = '', CONTACT_EMAIL, TRUST_PROXY, NODE_ENV } = process.env;
 if (NODE_ENV === 'production' && (!CONTACT_EMAIL || ADMIN_TOKEN.length < 24)) throw new Error('Set CONTACT_EMAIL and an ADMIN_TOKEN of 24+ characters');
 
-const types = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', png: 'image/png', jpg: 'image/jpeg' };
-const files = Object.fromEntries(['index.html', 'privacy.html', 'style.css', 'app.js', 'lang.js', 'favicon.png', 'logo.png', 'umix-rack.png', 'umix-live.png', 'um-rta.png', 'mvox.png', 'hero.jpg'].map(f =>
+// The 'application/json; charset=utf-8' spelling below avoids the send() function's JSON-stringify branch,
+// which matches the bare 'application/json' string. Static files ship as-is.
+const types = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json; charset=utf-8', png: 'image/png', jpg: 'image/jpeg' };
+const files = Object.fromEntries(['index.html', 'privacy.html', 'style.css', 'app.js', 'lang.js', 'favicon.png', 'logo.png', 'umix-rack.png', 'umix-live.png', 'um-rta.png', 'mvox.png', 'hero.jpg', 'qris.png'].map(f =>
   ['/' + f, [types[f.split('.')[1]], readFileSync(new URL('public/' + f, import.meta.url))]]));
+files['/prices.json'] = [types.json, readFileSync(new URL('prices.json', import.meta.url))];
 files['/privacy.html'][1] = files['/privacy.html'][1].toString().replace('{{CONTACT_EMAIL}}', CONTACT_EMAIL ?? 'address not set');
 files['/'] = files['/index.html'];
 

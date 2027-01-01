@@ -2,16 +2,23 @@
 const $ = id => document.getElementById(id);
 const say = (el, text) => { el.textContent = text; translate(el); };
 
-$('interest').innerHTML = ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX'].map(n => `<option>${n}</option>`).join('');
+// The GitHub Pages and Cloudflare versions have no sign-up form (see build-pages.mjs)
+const form = $('form');
+if (form) $('interest').innerHTML = ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX'].map(n => `<option>${n}</option>`).join('');
 
-// Put each product's download address between the quotes. While it is empty, the button leads to the launch list.
-const downloads = { 'UMIX Rack': '', 'UMIX LIVE': '', 'UM RTA': '', 'MVOX': '' };
+// Put each product's download address for each OS between the quotes. While one is empty, its button leads to the launch list.
+const downloads = {
+  'UMIX Rack': { mac: 'https://github.com/umaudio/umix-rack/actions/runs/53100185156/artifacts/18386357047', windows: 'https://github.com/umaudio/umix-rack/actions/runs/53100188233/artifacts/18387201041' },
+  'UMIX LIVE': { mac: 'https://github.com/umaudio/UMIX-LIVE/actions/runs/53099080830/artifacts/18385339260', windows: 'https://github.com/umaudio/UMIX-LIVE/actions/runs/53099083874/artifacts/18386152996' },
+  'UM RTA':    { mac: 'https://github.com/umaudio/umrta/actions/runs/53160410251/artifacts/18410351882',     windows: 'https://github.com/umaudio/umrta/actions/runs/53160413013/artifacts/18410748164' },
+  'MVOX':      { mac: 'https://github.com/umaudio/vocalin/actions/runs/52973859119/artifacts/18333791275',   windows: 'https://github.com/umaudio/vocalin/actions/runs/52973859119/artifacts/18333958268' },
+};
 for (const a of document.querySelectorAll('.download')) {
-  const url = downloads[a.dataset.product];
+  const url = downloads[a.dataset.product]?.[a.dataset.os];
   if (url) a.href = url;
   else a.onclick = () => {
-    $('interest').value = a.dataset.product;
-    say($('msg'), 'This download isn’t open yet. Leave your email and we’ll tell you when it’s ready.');
+    if (form) $('interest').value = a.dataset.product;
+    say($('msg'), !form ? 'This download isn’t open yet.' : 'This download isn’t open yet. Leave your email and we’ll tell you when it’s ready.');
   };
 }
 
@@ -39,7 +46,54 @@ function showSetup(i) {
 $('pick').onchange = e => showSetup(+e.target.value);
 showSetup(0);
 
-$('form').onsubmit = async e => {
+// Shop. Prices live in prices.json, served as a static file so the same fetch works on GitHub Pages and on the Node server.
+const order = $('order'), rupiah = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const WHATSAPP = '6281977390781'; // 0819‑7739‑0781 in wa.me's international format (62 for Indonesia, leading 0 dropped)
+let prices = {};
+const picks = order ? [...order.querySelectorAll('[name=item]')] : [];
+const total = () => {
+  if (!order) return { items: [], amount: 0 };
+  const on = picks.filter(p => p.checked && prices[p.value]);
+  $('lines').replaceChildren(...on.map(p => {
+    const li = document.createElement('li'), name = document.createElement('span'), cost = document.createElement('b');
+    name.textContent = p.value; cost.textContent = rupiah(prices[p.value]); li.append(name, cost); return li;
+  }));
+  if (!on.length) { const li = document.createElement('li'); li.textContent = 'Nothing chosen yet.'; $('lines').append(li); }
+  const amount = on.reduce((sum, p) => sum + prices[p.value], 0);
+  $('total').textContent = rupiah(amount);
+  $('qramount').textContent = amount ? rupiah(amount) : '—';
+  translate($('lines'));
+  return { items: on.map(p => p.value), amount };
+};
+if (order) {
+  order.onchange = () => { total(); $('order-msg').textContent = ''; };
+  for (const b of document.querySelectorAll('.buy')) b.onclick = () => {
+    const p = picks.find(p => p.value === b.dataset.product);
+    if (p && !p.checked && !p.disabled) p.click();
+  };
+  fetch('./prices.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
+    prices = d.products ?? {};
+    for (const el of document.querySelectorAll('[data-price]')) say(el, prices[el.dataset.price] ? rupiah(prices[el.dataset.price]) : 'Price to follow');
+    for (const p of picks) p.disabled = !prices[p.value];
+    total();
+  });
+  order.onsubmit = e => {
+    e.preventDefault();
+    const { items, amount } = total(), msg = $('order-msg'), email = $('buyer').value.trim();
+    if (!items.length) { say(msg, 'Choose at least one product.'); return; }
+    if (!email || !$('buyer').checkValidity()) { say(msg, 'Please check the email address.'); $('buyer').focus(); return; }
+    // WhatsApp's wa.me link can't attach files, so the buyer attaches the payment photo in the chat.
+    const text = `Halo UM Audio, saya sudah membayar QRIS untuk:\n${items.map(n => `- ${n} (${rupiah(prices[n])})`).join('\n')}\n\nTotal: ${rupiah(amount)}\nEmail untuk lisensi: ${email}\n\nBukti pembayaran saya lampirkan di chat ini.`;
+    // window.open is blocked in the Claude preview, so fall back to navigation there.
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    if (window.claude) { say(msg, 'This is a design preview. WhatsApp won’t open here.'); return; }
+    const w = window.open(url, '_blank', 'noopener');
+    if (!w) location.href = url;
+    say(msg, 'Opening WhatsApp. Attach the payment proof and send the message.');
+  };
+}
+
+if (form) form.onsubmit = async e => {
   e.preventDefault();
   const button = e.target.querySelector('button'), msg = $('msg');
   if (window.claude) { say(msg, 'This is a design preview, so your email was not saved.'); return; }

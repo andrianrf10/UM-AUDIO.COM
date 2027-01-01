@@ -20,6 +20,13 @@ test('signup validates, dedupes, exports and deletes', async () => {
   assert.match(rows[1], /^"'=a@example.com","UM RTA"/);
   assert.equal((await (await admin('DELETE', '?email=%3Da@example.com')).json()).deleted, 1);
 });
+test('prices.json is served, /api routes from the old shop are gone', async () => {
+  const base = `http://localhost:${server.address().port}`;
+  const p = await (await fetch(base + '/prices.json')).json();
+  assert.ok(p.products['UMIX Rack'] > 0);
+  for (const gone of ['/api/checkout', '/api/midtrans', '/prices'])
+    assert.equal((await fetch(base + gone, { method: 'POST' })).status, 404);
+});
 test('rate limit and unknown paths', async () => {
   let last; for (let i = 0; i < 11; i++) last = await post('{}', 'b');
   assert.equal(last.status, 429);
@@ -39,9 +46,26 @@ test('site works in a browser, desktop and phone', async () => {
       await page.waitForFunction(() => [...document.querySelectorAll('.product img')].every(i => i.complete && i.naturalWidth > 1000));
       await page.getByText('Tuning a sound system', { exact: true }).click();
       assert.match(await page.textContent('#chain'), /UM RTA/);
-      await page.locator('.download').nth(1).click();
-      assert.equal(await page.inputValue('#interest'), 'UMIX LIVE');
-      assert.match(await page.textContent('#msg'), /isn’t open yet/);
+      // Downloads point at the installers. No onclick fallback fires once the href is set.
+      for (const os of ['mac', 'windows']) {
+        const href = await page.locator(`[data-product="UMIX LIVE"][data-os="${os}"]`).getAttribute('href');
+        assert.match(href, /^https:\/\//, `${os} button should have an absolute URL`);
+      }
+      // Buy section: pick UMIX Rack + MVOX and check that the WhatsApp button builds a correct wa.me link.
+      await page.waitForFunction(() => document.querySelector('#item-0:not(:disabled)'));
+      await page.check('#item-0'); await page.check('#item-3');
+      await page.fill('#buyer', `buyer${width}@example.com`);
+      assert.match(await page.textContent('#total'), /Rp\s*300\.000/);
+      // Capture the WhatsApp link without actually navigating away (would destroy the page context).
+      await page.evaluate(() => { window._waUrl = null; window.open = u => { window._waUrl = u; return {}; }; });
+      await page.click('#pay');
+      const waUrl = await page.evaluate(() => window._waUrl);
+      assert.ok(waUrl?.startsWith('https://wa.me/6281977390781?'), 'Send proof should open wa.me');
+      const text = decodeURIComponent(new URL(waUrl).searchParams.get('text'));
+      assert.match(text, /UMIX Rack/); assert.match(text, /MVOX/);
+      assert.match(text, /300\.000/);
+      assert.ok(text.includes(`buyer${width}@example.com`));
+      await page.uncheck('#item-0'); await page.uncheck('#item-3'); // reset for the rest of the test
       const names = await page.locator('#interest option').allTextContents();
       assert.deepEqual(names, ['UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX']);
       for (const [i, interest] of names.entries()) if (width === 1280) assert.equal((await post({ email: 'p@example.com', interest }, 'opt' + i)).status, 200);
@@ -52,7 +76,11 @@ test('site works in a browser, desktop and phone', async () => {
       await page.close();
     }
     // Texts that rightly read the same in both languages
-    const same = ['Download now', 'um audio', 'UM Audio', 'UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX', 'Email', '© 2026 UM Audio', 'address not set'];
+    const same = ['Download now', 'Mac', 'Windows', 'um audio', 'UM Audio', 'UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX', 'Email', '© 2026 UM Audio', 'address not set',
+      // Audio terms commonly kept in English in Indonesian recording circles
+      'Preamp', 'Tone', 'De-esser', 'Transfer function',
+      // Words that land on the same spelling in both languages
+      'Software', 'QRIS', 'E-wallet', 'Total'];
     const texts = page => page.evaluate(() => {
       const out = [document.title], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       while (walk.nextNode()) out.push(walk.currentNode.nodeValue.trim());
@@ -71,7 +99,8 @@ test('site works in a browser, desktop and phone', async () => {
         const indonesian = await texts(page);
         await page.click('#lang'); const english = await texts(page); await page.click('#lang');
         assert.deepEqual(await texts(page), indonesian);
-        assert.deepEqual(english.filter((t, n) => /[a-z]/i.test(t) && t === indonesian[n] && !same.includes(t)), []);
+        // Rupiah amounts are numbers with a currency prefix; they read the same in both languages.
+        assert.deepEqual(english.filter((t, n) => /[a-z]/i.test(t) && t === indonesian[n] && !same.includes(t) && !/^Rp /.test(t)), []);
       }
     }
     await page.goto(base);
