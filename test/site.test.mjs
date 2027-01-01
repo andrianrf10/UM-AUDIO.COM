@@ -67,7 +67,7 @@ test('site works in a browser, desktop and phone', async () => {
       await page.waitForFunction(() => [...document.querySelectorAll('.product img')].every(i => i.complete && i.naturalWidth > 1000));
       await page.getByText('Tuning a sound system', { exact: true }).click();
       assert.match(await page.textContent('#chain'), /UM RTA/);
-      await page.locator('.download').nth(1).click();
+      await page.locator('[data-product="UMIX LIVE"].download').first().click();
       assert.equal(await page.inputValue('#interest'), 'UMIX LIVE');
       assert.match(await page.textContent('#msg'), /isn’t open yet/);
       const names = await page.locator('#interest option').allTextContents();
@@ -80,7 +80,7 @@ test('site works in a browser, desktop and phone', async () => {
       await page.close();
     }
     // Texts that rightly read the same in both languages
-    const same = ['Download now', 'um audio', 'UM Audio', 'UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX', 'Email', '© 2026 UM Audio', 'address not set',
+    const same = ['Download now', 'Mac', 'Windows', 'um audio', 'UM Audio', 'UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX', 'Email', '© 2026 UM Audio', 'address not set',
       // Audio terms commonly kept in English in Indonesian recording circles
       'Preamp', 'Tone', 'De-esser', 'Transfer function',
       // Words that land on the same spelling in both languages
