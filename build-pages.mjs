@@ -27,12 +27,11 @@ function edit(name, changes) {
 }
 
 edit('index.html', [
-  [/<p>One email at launch\.[^<]*<\/p>/, '<p>The launch list isn’t open yet, so we aren’t collecting email addresses. Please check back here.</p>'],
-  [/<form id="form">[^]*?<\/form>/, '<p id="msg" role="status"></p>'],
+  [/\n*<section class="band white" id="join">[^]*?<\/section>/, ''],
   // The buy section is client-side only (QRIS image + WhatsApp link), so it works on Pages.
 ]);
 edit('privacy.html', [
-  [/<p>If you join the launch list,[^<]*<\/p>/, '<p>The launch list isn’t open yet, so this site doesn’t collect or store your email address.</p>'],
+  [/<p>If you join the email list,[^<]*<\/p>/, '<p>This site doesn’t store your email address. When you buy, it goes only into the WhatsApp message you send us.</p>'],
   [/<p>This site has no advertising[^<]*<\/p>/, `<p>This site has no advertising or analytics trackers. ${host}</p>`],
   [/<p>To see or delete what we hold,.*?<\/p>/, ''],
 ]);

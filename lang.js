@@ -2,7 +2,7 @@
 // The pages are written in English. This swaps each text for its Indonesian version, matched by the English wording.
 const id = {
   'ID': 'EN', 'Bahasa Indonesia (ID)': 'English (EN)',
-  'Skip to content': 'Langsung ke isi', 'Main': 'Utama', 'Products': 'Produk', 'Launch list': 'Daftar rilis',
+  'Skip to content': 'Langsung ke isi', 'Main': 'Utama', 'Products': 'Produk',
   'We make software for live sound, system measurement and VST plugins.': 'Kami membuat perangkat lunak untuk live sound, pengukuran sound system, dan plugin VST.',
 
   'UMIX Rack showing eight channel strips with plugin slots, meters and faders, and a list of song snapshots': 'UMIX Rack dengan delapan channel strip berisi slot plugin, meter dan fader, serta daftar snapshot lagu',
@@ -123,25 +123,24 @@ const id = {
   'When do I need phantom power?': 'Kapan saya perlu phantom power?',
   'Most condenser microphones need +48 V. Dynamic microphones don’t. Turn your speakers down before switching it, and check the manual before using it with an older ribbon microphone.': 'Kebanyakan mikrofon kondensor perlu +48 V. Mikrofon dinamis tidak. Kecilkan speaker sebelum menyalakan atau mematikannya, dan cek buku manual sebelum memakainya dengan mikrofon ribbon lama.',
 
-  'Hear when it’s ready': 'Dapatkan kabar saat siap',
-  'One email at launch. Tell us what you’d use first and it helps us decide what to finish first.': 'Satu email saat rilis. Beri tahu kami mana yang ingin Anda pakai lebih dulu, supaya kami tahu mana yang perlu diselesaikan duluan.',
-  'The launch list isn’t open yet, so we aren’t collecting email addresses. Please check back here.': 'Daftar rilis belum dibuka, jadi kami belum mengumpulkan alamat email. Silakan cek lagi di sini nanti.',
-  'I’d use first': 'Yang ingin saya pakai dulu', 'Leave empty': 'Biarkan kosong', 'Join the list': 'Ikut daftar',
+  'Hear about new versions': 'Dapatkan kabar versi baru',
+  'We email you when a new version is out. Tell us which product you use most and it helps us decide what to improve first.': 'Kami mengirim email saat ada versi baru. Beri tahu kami produk mana yang paling sering Anda pakai, supaya kami tahu mana yang perlu ditingkatkan duluan.',
+  'Product': 'Produk', 'Leave empty': 'Biarkan kosong', 'Join the list': 'Ikut daftar',
   'Privacy': 'Privasi', 'Back to top': 'Kembali ke atas', 'Home': 'Beranda',
 
   'This is a design preview, so your email was not saved.': 'Ini pratinjau desain, jadi email Anda tidak disimpan.',
   'This download isn’t open yet. Leave your email and we’ll tell you when it’s ready.': 'Unduhan ini belum dibuka. Tinggalkan email Anda dan kami kabari saat sudah siap.',
   'This download isn’t open yet.': 'Unduhan ini belum dibuka.',
-  'Saving…': 'Menyimpan…', 'You’re on the list. We’ll email you at launch.': 'Anda sudah terdaftar. Kami akan mengirim email saat rilis.',
+  'Saving…': 'Menyimpan…', 'You’re on the list. We’ll email you when a new version is out.': 'Anda sudah terdaftar. Kami akan mengirim email saat ada versi baru.',
   'We couldn’t reach the server. Your email was not saved, so please try again.': 'Server tidak bisa dihubungi. Email Anda belum disimpan, jadi silakan coba lagi.',
   'Too many tries. Please wait a minute.': 'Terlalu banyak percobaan. Tunggu satu menit.', 'That request is too large.': 'Data yang dikirim terlalu besar.',
   'Please check the email address.': 'Periksa lagi alamat emailnya.', 'Please pick a product.': 'Pilih satu produk.',
   'Something went wrong. Your email was not saved.': 'Ada yang salah. Email Anda belum disimpan.',
 
   'UM Audio privacy': 'Privasi UM Audio',
-  'If you join the launch list, we store your email address, the product you picked and the time you signed up. We use them to email you at launch and to decide what to finish first.': 'Kalau Anda ikut daftar rilis, kami menyimpan alamat email, produk yang Anda pilih, dan waktu Anda mendaftar. Data itu kami pakai untuk mengirim email saat rilis dan menentukan mana yang diselesaikan lebih dulu.',
+  'If you join the email list, we store your email address, the product you picked and the time you signed up. We use them to email you about new versions and to decide what to improve first.': 'Kalau Anda ikut daftar email, kami menyimpan alamat email, produk yang Anda pilih, dan waktu Anda mendaftar. Data itu kami pakai untuk mengirim email tentang versi baru dan menentukan mana yang ditingkatkan lebih dulu.',
   'This site has no advertising or analytics trackers. Your IP address is held in memory for up to a minute to limit abuse of the sign-up form.': 'Situs ini tidak memakai pelacak iklan atau analitik. Alamat IP Anda disimpan di memori paling lama satu menit untuk mencegah penyalahgunaan formulir pendaftaran.',
-  'The launch list isn’t open yet, so this site doesn’t collect or store your email address.': 'Daftar rilis belum dibuka, jadi situs ini tidak mengumpulkan atau menyimpan alamat email Anda.',
+  'This site doesn’t store your email address. When you buy, it goes only into the WhatsApp message you send us.': 'Situs ini tidak menyimpan alamat email Anda. Saat Anda membeli, alamat itu hanya masuk ke pesan WhatsApp yang Anda kirim ke kami.',
   'This site has no advertising or analytics trackers. It is hosted on GitHub Pages, so GitHub receives your IP address when a page opens.': 'Situs ini tidak memakai pelacak iklan atau analitik. Situs ini ditayangkan lewat GitHub Pages, jadi GitHub menerima alamat IP Anda saat halaman dibuka.',
   'This site has no advertising or analytics trackers. It is hosted on Cloudflare, so Cloudflare receives your IP address when a page opens.': 'Situs ini tidak memakai pelacak iklan atau analitik. Situs ini ditayangkan lewat Cloudflare, jadi Cloudflare menerima alamat IP Anda saat halaman dibuka.',
   'Your language choice is saved in your browser only.': 'Pilihan bahasa Anda hanya disimpan di browser Anda.',
