@@ -53,9 +53,12 @@ test('site works in a browser, desktop and phone', async () => {
       }
       // Buy section: pick UMIX Rack + MVOX and check that the WhatsApp button builds a correct wa.me link.
       await page.waitForFunction(() => document.querySelector('#item-0:not(:disabled)'));
+      // Pick two products and check the total against the prices the server served.
+      const priceList = await (await fetch(base + '/prices.json')).json();
+      const want = priceList.products['UMIX Rack'] + priceList.products['MVOX'];
       await page.check('#item-0'); await page.check('#item-3');
       await page.fill('#buyer', `buyer${width}@example.com`);
-      assert.match(await page.textContent('#total'), /Rp\s*300\.000/);
+      assert.match(await page.textContent('#total'), new RegExp('Rp\\s*' + want.toLocaleString('id-ID').replace('.', '\\.')));
       // Capture the WhatsApp link without actually navigating away (would destroy the page context).
       await page.evaluate(() => { window._waUrl = null; window.open = u => { window._waUrl = u; return {}; }; });
       await page.click('#pay');
@@ -63,7 +66,7 @@ test('site works in a browser, desktop and phone', async () => {
       assert.ok(waUrl?.startsWith('https://wa.me/6281977390781?'), 'Send proof should open wa.me');
       const text = decodeURIComponent(new URL(waUrl).searchParams.get('text'));
       assert.match(text, /UMIX Rack/); assert.match(text, /MVOX/);
-      assert.match(text, /300\.000/);
+      assert.ok(text.includes(want.toLocaleString('id-ID')), `message should include the total ${want}`);
       assert.ok(text.includes(`buyer${width}@example.com`));
       await page.uncheck('#item-0'); await page.uncheck('#item-3'); // reset for the rest of the test
       const names = await page.locator('#interest option').allTextContents();
