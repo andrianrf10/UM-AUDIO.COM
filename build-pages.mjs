@@ -1,5 +1,5 @@
 // Builds the pages-only version into dist/, for GitHub Pages or Cloudflare. Neither runs server.mjs, so the
-// sign-up form is left out and the privacy page says what is true there.
+// sign-up form is replaced by a WhatsApp contact and the privacy page says what is true there.
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const hosts = {
@@ -27,8 +27,9 @@ function edit(name, changes) {
 }
 
 edit('index.html', [
-  [/<p>One email at launch\.[^<]*<\/p>/, '<p>The launch list isn’t open yet, so we aren’t collecting email addresses. Please check back here.</p>'],
-  [/<form id="form">[^]*?<\/form>/, '<p id="msg" role="status"></p>'],
+  ['<h2>Hear when it’s ready</h2>', '<h2>Questions before you buy?</h2>'],
+  [/<p>One email at launch\.[^<]*<\/p>/, '<p>Ask us on WhatsApp about the products, licences or installation.</p>'],
+  [/<form id="form">[^]*?<\/form>/, '<p class="acts"><a class="btn go" href="https://wa.me/6281977390781" target="_blank" rel="noopener">Chat on WhatsApp</a></p>\n<p id="msg" role="status"></p>'],
   // The buy section is client-side only (QRIS image + WhatsApp link), so it works on Pages.
 ]);
 edit('privacy.html', [

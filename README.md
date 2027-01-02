@@ -6,7 +6,7 @@ Test: `npm test` (the browser test needs Playwright available)
 Text: the pages are in English, `public/lang.js` holds the Indonesian. Change both together; the test lists any text without a translation.
 
 ## GitHub Pages
-Every push to `main` publishes the site through `.github/workflows/pages.yml` (Settings > Pages > Source must be "GitHub Actions"). `build-pages.mjs` makes that version in `dist/`: Pages can't store sign-ups, so it leaves out the form and adjusts the privacy page.
+Every push to `main` publishes the site through `.github/workflows/pages.yml` (Settings > Pages > Source must be "GitHub Actions"). `build-pages.mjs` makes that version in `dist/`: Pages can't store sign-ups, so it shows a WhatsApp contact instead of the form and adjusts the privacy page.
 
 ## Cloudflare
 Workers Builds, connected to this repository, publishes every push to `main`. `wrangler.jsonc` holds the settings: it builds the same pages-only version and uploads `dist/`. Leave the build command in the dashboard empty and keep the deploy command `npx wrangler deploy`.
@@ -24,7 +24,7 @@ Prices live in `prices.json`. The page fetches `prices.json` and builds a WhatsA
 To operate the shop:
 1. Replace `public/qris.png` with your real QRIS (keep the filename). A 400×400 placeholder is shipped so the layout works.
 2. Edit prices in `prices.json` when needed.
-3. To change the WhatsApp number, edit `WHATSAPP` at the top of `public/app.js` (use international format, no leading 0 — `62…` for Indonesia).
+3. To change the WhatsApp number, edit `WHATSAPP` in `public/app.js` and the `wa.me` link in `build-pages.mjs` (use international format, no leading 0 — `62…` for Indonesia).
 4. When a payment arrives on WhatsApp, reply with the licence by email — the order details are in the message the buyer sent.
 
 No server keys, no webhooks. The buy section is fully client-side, so it works on GitHub Pages as well as on the Node server.
