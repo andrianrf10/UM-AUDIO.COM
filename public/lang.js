@@ -84,7 +84,7 @@ const id = {
   'Software': 'Software', 'Your order': 'Pesanan Anda', 'Total': 'Total',
   'Email for your licence': 'Email untuk lisensi',
   'Pay with QRIS': 'Bayar dengan QRIS',
-  'UM Audio QRIS code': 'Kode QRIS UM Audio',
+  'UM Audio QRIS — NMID ID1024332004596 A01': 'QRIS UM Audio — NMID ID1024332004596 A01',
   'Scan with any bank or e-wallet app. Total to pay:': 'Pindai dengan aplikasi bank atau e-wallet apa pun. Total yang harus dibayar:',
   'After paying:': 'Setelah membayar:',
   '1. Take a photo of the payment proof.': '1. Foto bukti pembayaran Anda.',
