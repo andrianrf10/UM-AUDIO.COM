@@ -79,7 +79,7 @@ test('site works in a browser, desktop and phone', async () => {
       await page.close();
     }
     // Texts that rightly read the same in both languages
-    const same = ['Download now', 'Mac', 'Windows', 'um audio', 'UM Audio', 'UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX', 'Email', '© 2026 UM Audio', 'address not set',
+    const same = ['Download now', 'Mac', 'Windows', 'um audio', 'UM Audio', 'UMIX Rack', 'UMIX LIVE', 'UM RTA', 'MVOX', 'Email', '© 2027 UM Audio', 'address not set',
       // Audio terms commonly kept in English in Indonesian recording circles
       'Preamp', 'Tone', 'De-esser', 'Transfer function',
       // Words that land on the same spelling in both languages

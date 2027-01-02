@@ -6,7 +6,7 @@ Test: `npm test` (the browser test needs Playwright available)
 Text: the pages are in English, `public/lang.js` holds the Indonesian. Change both together; the test lists any text without a translation.
 
 ## GitHub Pages
-Every push to `main` publishes the site through `.github/workflows/pages.yml` (Settings > Pages > Source must be "GitHub Actions"). `build-pages.mjs` makes that version in `dist/`: Pages can't store sign-ups, so it leaves out the form and adjusts the privacy page.
+Every push to `main` publishes the site through `.github/workflows/pages.yml` (Settings > Pages > Source must be "GitHub Actions"). `build-pages.mjs` makes that version in `dist/`: Pages can't store sign-ups, so it leaves out the sign-up section and adjusts the privacy page.
 
 ## Cloudflare
 Workers Builds, connected to this repository, publishes every push to `main`. `wrangler.jsonc` holds the settings: it builds the same pages-only version and uploads `dist/`. Leave the build command in the dashboard empty and keep the deploy command `npx wrangler deploy`.
@@ -30,7 +30,7 @@ To operate the shop:
 No server keys, no webhooks. The buy section is fully client-side, so it works on GitHub Pages as well as on the Node server.
 
 ## Downloads
-Put each product's download address in `downloads` at the top of `public/app.js`. While one is empty, its button leads to the launch list.
+Put each product's download address in `downloads` at the top of `public/app.js`. While one is empty, its button leads to the email list (or to the buy section on the pages-only version).
 
 ## Sign-ups
 Export: `curl -H "Authorization: Bearer $ADMIN_TOKEN" https://YOUR-DOMAIN/api/signups`
