@@ -2,7 +2,7 @@
 // The pages are written in English. This swaps each text for its Indonesian version, matched by the English wording.
 const id = {
   'ID': 'EN', 'Bahasa Indonesia (ID)': 'English (EN)',
-  'Skip to content': 'Langsung ke isi', 'Main': 'Utama', 'Products': 'Produk', 'Launch list': 'Daftar rilis',
+  'Skip to content': 'Langsung ke isi', 'Main': 'Utama', 'Products': 'Produk',
   'We make software for live sound, system measurement and VST plugins.': 'Kami membuat perangkat lunak untuk live sound, pengukuran sound system, dan plugin VST.',
 
   'UMIX Rack showing eight channel strips with plugin slots, meters and faders, and a list of song snapshots': 'UMIX Rack dengan delapan channel strip berisi slot plugin, meter dan fader, serta daftar snapshot lagu',
@@ -125,7 +125,9 @@ const id = {
 
   'Hear when it’s ready': 'Dapatkan kabar saat siap',
   'One email at launch. Tell us what you’d use first and it helps us decide what to finish first.': 'Satu email saat rilis. Beri tahu kami mana yang ingin Anda pakai lebih dulu, supaya kami tahu mana yang perlu diselesaikan duluan.',
-  'The launch list isn’t open yet, so we aren’t collecting email addresses. Please check back here.': 'Daftar rilis belum dibuka, jadi kami belum mengumpulkan alamat email. Silakan cek lagi di sini nanti.',
+  'Questions before you buy?': 'Ada pertanyaan sebelum membeli?',
+  'Ask us on WhatsApp about the products, licences or installation.': 'Tanyakan soal produk, lisensi, atau cara pemasangan lewat WhatsApp.',
+  'Chat on WhatsApp': 'Chat di WhatsApp',
   'I’d use first': 'Yang ingin saya pakai dulu', 'Leave empty': 'Biarkan kosong', 'Join the list': 'Ikut daftar',
   'Privacy': 'Privasi', 'Back to top': 'Kembali ke atas', 'Home': 'Beranda',
 
